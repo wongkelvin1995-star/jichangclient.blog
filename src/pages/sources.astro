@@ -21,7 +21,7 @@ import { site } from '../data/site';
   <div class="tw"><table>
     <thead><tr><th>素材</th><th>数量</th><th>来源</th><th>使用许可</th><th>处理方式</th></tr></thead>
     <tbody>
-      <tr><th scope="row">品牌 LOGO</th><td>{brands.filter((b) => b.logo).length}</td><td class="small">站长提供的品牌图标素材；其余 {brands.filter((b) => !b.logo).length} 家品牌暂无 LOGO，以文字标识代替</td><td class="small">站长授权本站使用；商标权利归各品牌所有，仅用于指代对应品牌</td><td class="small">统一缩放为 192×192 WebP</td></tr>
+      <tr><th scope="row">品牌 LOGO</th><td>{brands.filter((b) => b.logo).length}</td><td class="small">站长提供的品牌图标素材；其余 {brands.filter((b) => !b.logo).length} 家品牌暂无 LOGO 素材，使用本站绘制的站内标识（不是品牌官方 LOGO）</td><td class="small">站长授权本站使用；商标权利归各品牌所有，仅用于指代对应品牌</td><td class="small">统一缩放为 192×192 WebP</td></tr>
       <tr><th scope="row">节点延迟整理图</th><td>{brands.filter((b) => speedImageOf(b.slug)).length}</td><td class="small">站长提供，依据客户端节点延迟测试数据整理制作</td><td class="small">站长授权本站使用</td><td class="small">缩放至 1200 像素宽并转为 WebP，未改动内容</td></tr>
       <tr><th scope="row">客户端真实图标</th><td>0</td><td class="small">尚未取得</td><td>—</td><td class="small">以品牌 LOGO 加文字入口代替，并明确标识</td></tr>
       <tr><th scope="row">客户端界面截图</th><td>0</td><td class="small">尚未取得</td><td>—</td><td class="small">不使用 AI 生成的界面图</td></tr>

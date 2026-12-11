@@ -1,10 +1,10 @@
 ---
-title: "iOS机场客户端与应用商店软件知识"
+title: "iPhone 用户须知：应用商店与 iOS 客户端的获取方式"
 description: "梳理资料库中各机场品牌 iOS 端的两种使用途径，即直接列出 iOS 支持与通过 Nextin 登录，说明系统版本要求、应用商店相关信息在资料中的空白、小火箭等第三方导入的政策前提，以及 iOS 用户购买前应向官方客服确认的事项。"
 group: "B"
 order: 12
 pubDate: 2026-12-10
-updatedDate: 2026-12-10
+updatedDate: 2026-12-11
 verifiedDate: 2026-12-09
 sources:
   - "机场资料库（34 家，2026-12-09 版）"

@@ -17,15 +17,15 @@
 ## 40 篇文章：规划 40，已发布 14
 | # | 标题 | 状态 | 备注 |
 |---|---|---|---|
-| 1 | 机场推荐：如何选择提供专属客户端的机场品牌？ | 已发布 | /articles/how-to-choose-airport-with-official-client/（约 1593 字） |
-| 2 | 机场客户端是什么？品牌自有软件与第三方客户端的区别 | 已发布 | /articles/what-is-airport-client/（约 1588 字） |
+| 1 | 机场推荐：如何选择提供专属客户端的机场品牌？ | 已发布 | /articles/how-to-choose-airport-with-official-client/（约 1639 字） |
+| 2 | 机场客户端是什么？品牌自有软件与第三方客户端的区别 | 已发布 | /articles/what-is-airport-client/（约 1598 字） |
 | 3 | 好用的机场客户端应该具备哪些特点？ | 未撰写 | 需客户端功能清单 |
 | 4 | 机场客户端推荐：软件功能与实际使用需求分析 | 未撰写 | 需客户端功能清单 |
-| 5 | 机场品牌自有客户端有哪些优势与局限？ | 已发布 | /articles/official-client-pros-and-limits/（约 1664 字） |
+| 5 | 机场品牌自有客户端有哪些优势与局限？ | 已发布 | /articles/official-client-pros-and-limits/（约 1699 字） |
 | 6 | 机场推荐为什么需要考虑客户端兼容性？ | 未撰写 | 资料可支持，待下一批 |
 | 7 | 专属客户端是否适合网络软件新手？ | 未撰写 | 资料可支持，待下一批 |
 | 8 | 机场客户端与VPN客户端的基本区别 | 未撰写 | 资料可支持，待下一批 |
-| 9 | Windows机场客户端选购与软件来源指南 | 已发布 | /articles/windows-airport-client-source-guide/（约 1637 字） |
+| 9 | Windows机场客户端选购与软件来源指南 | 已发布 | /articles/windows-airport-client-source-guide/（约 1647 字） |
 | 10 | macOS机场客户端兼容性需要关注什么？ | 未撰写 | 资料可支持，待下一批 |
 | 11 | Android机场客户端下载需要注意哪些事项？ | 未撰写 | 资料可支持，待下一批 |
 | 12 | iOS机场客户端与应用商店软件知识 | 已发布 | /articles/ios-airport-client-app-store/（约 1545 字） |
@@ -41,17 +41,17 @@
 | 22 | Shadowrocket小火箭与品牌专属客户端有什么区别？ | 未撰写 | 资料可支持，待下一批 |
 | 23 | Nextin与机场专属客户端的兼容性知识 | 未撰写 | 资料可支持，待下一批 |
 | 24 | 第三方订阅链接为什么不应该公开分享？ | 已发布 | /articles/do-not-share-subscription-link/（约 1627 字） |
-| 25 | 机场服务器在线状态应该如何理解？ | 已发布 | /articles/understand-server-online-status/（约 1601 字） |
+| 25 | 机场服务器在线状态应该如何理解？ | 已发布 | /articles/understand-server-online-status/（约 1698 字） |
 | 26 | 机场官网在线是否代表所有节点都正常？ | 已发布 | /articles/website-online-vs-nodes/（约 1664 字） |
 | 27 | 机场节点在线率与网络稳定性有什么区别？ | 未撰写 | 需持续监测数据 |
 | 28 | 稳定机场推荐：为什么需要参考实际测试记录？ | 未撰写 | 资料可支持，待下一批 |
 | 29 | 如何阅读机场客户端下载速度与延迟资料？ | 未撰写 | 资料可支持，待下一批 |
 | 30 | 机场服务器维护公告应该如何核实？ | 未撰写 | 需品牌维护公告 |
 | 31 | 客户端连接异常可能涉及哪些服务因素？ | 未撰写 | 资料可支持，待下一批 |
-| 32 | 机场测速图为什么不能代表永久在线状态？ | 已发布 | /articles/speedtest-image-not-permanent-status/（约 1669 字） |
+| 32 | 机场测速图为什么不能代表永久在线状态？ | 已发布 | /articles/speedtest-image-not-permanent-status/（约 1677 字） |
 | 33 | 机场推荐与套餐权限：购买之前应该核实哪些资料？ | 未撰写 | 资料可支持，待下一批 |
 | 34 | 如何比较不同机场的专属客户端功能？ | 未撰写 | 需各客户端功能资料 |
-| 35 | 机场品牌软件下载入口与推广注册入口有什么区别？ | 已发布 | /articles/download-entry-vs-affiliate-entry/（约 1792 字） |
+| 35 | 机场品牌软件下载入口与推广注册入口有什么区别？ | 已发布 | /articles/download-entry-vs-affiliate-entry/（约 1810 字） |
 | 36 | 机场客服咨询需要了解哪些客户端使用条件？ | 未撰写 | 资料可支持，待下一批 |
 | 37 | 机场长期订阅与客户端服务政策变化研究 | 未撰写 | 需多期政策记录 |
 | 38 | 机场品牌信息核实：价格、节点、软件及客服资料 | 未撰写 | 资料可支持，待下一批 |
