@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import PolicyTable from '../../components/PolicyTable.astro';
+import { brands, top12, subPolicy } from '../../data/brands';
+const a = brands.filter((b) => subPolicy(b).kind === 'A'), bb = brands.filter((b) => subPolicy(b).kind === 'B');
+---
+<Base title="第三方导入 - 机场订阅链接申请条件与购买前确认指南" description="第三方导入指南：说明什么是第三方导入、机场品牌为何不默认提供订阅链接、各品牌的申请条件记录，以及购买套餐前需要向官方客服确认的具体问题。" path="/subscription/" crumbs={[{ name: '第三方导入', href: '/subscription/' }]}>
+  <h1>第三方导入</h1>
+  <p class="subtitle">订阅链接不是默认权益，购买前先问清楚</p>
+  <Notice />
+  <Meta sources={['机场资料库（34 家，2026-12-09 版）', '品牌方官网客户端说明公告（2026-11-06 收录）']} scope="核对 34 家品牌的“可导入 Clash”“第三方客户端”“订阅链接获取”字段；未向各品牌客服逐一求证" />
+
+  <h2 id="what">什么是第三方导入</h2>
+  <div class="prose">
+    <p>第三方导入，是指不使用机场品牌自己的专属客户端，而是把品牌提供的订阅链接导入到 Clash、Shadowrocket 小火箭等通用客户端中使用。能否这样做，取决于品牌是否向该账号提供订阅链接。</p>
+    <p>在本站资料库中，34 家品牌的“可导入 Clash”字段都记为支持，但<strong>没有任何一家在用户中心默认显示订阅链接</strong>。获取方式分为两类：</p>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>获取方式</th><th>资料原文</th><th>品牌（{brands.length} 家）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">需联系客服获取</th><td class="small">订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接</td><td class="small">{a.map((b, i) => <><a href={`/brands/${b.slug}/#policy`}>{b.display}</a>{i < a.length - 1 && '、'}</>)}</td></tr>
+      <tr><th scope="row">购买后联系客服开通</th><td class="small">购买套餐后联系客服，即可开通第三方客户端使用</td><td class="small">{bb.map((b, i) => <><a href={`/brands/${b.slug}/#policy`}>{b.display}</a>{i < bb.length - 1 && '、'}</>)}</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">两种表述都意味着需要人工环节。关于套餐档位：灵动云的资料写明“所有套餐都可联系客服获取对应的订阅链接”；其余品牌的资料没有列出档位限制，“购买套餐后联系客服即可开通”的表述也未区分套餐。资料未列出限制不等于永远没有限制，下单前仍建议向客服确认所选套餐。</p>
+
+  <h2 id="why">为什么不默认提供</h2>
+  <div class="prose">
+    <p>2026-11-06 收录的一份品牌方通用公告给出了品牌方的理由：订阅接口暴露会增加节点被扫描和恶意访问的风险；统一使用官网客户端便于推送配置、排查问题。公告当时宣布暂停提供第三方订阅链接，并表示恢复时间未定。</p>
+    <p>到 2026-12-08 版及之后的 2026-12-09 版资料库，各品牌的记载变为“联系客服获取 / 开通”。两类资料相隔一个月，口径已经不同，这正说明<strong>订阅政策会变化</strong>，任何站点（包括本站）的记录都可能滞后。</p>
+    <p>资料中还多次出现同一条提醒：订阅链接请勿外传，避免被他人盗用导致节点拥挤。</p>
+  </div>
+
+  <h2 id="ask">购买前向客服确认的问题清单</h2>
+  <ol class="list prose">
+    <li>目前是否向新购用户提供第三方订阅链接？</li>
+    <li>我打算购买的这一档套餐、这个付款周期是否在可申请范围内？</li>
+    <li>申请方式是工单还是在线客服，通常多久处理？</li>
+    <li>订阅链接支持哪些客户端格式（如 Clash、Shadowrocket、sing-box）？</li>
+    <li>如果之后政策调整、订阅链接停用，已购套餐如何处理，是否可以退款？</li>
+  </ol>
+  <p>各品牌客服渠道与退款记录见<a href="/support/">品牌客服咨询</a>。</p>
+
+  <h2 id="table">前 12 家品牌的导入条件</h2>
+  <PolicyTable list={top12} />
+  <p><a href="/subscription/policy/">查看全部品牌的订阅权限政策数据库 »</a></p>
+
+  <h2 id="clients">按第三方客户端查看</h2>
+  <ul class="os-tiles">
+    <li><a href="/clients/clash/">Clash<span>订阅链接申请条件</span></a></li>
+    <li><a href="/clients/shadowrocket/">Shadowrocket 小火箭<span>iOS 三种使用路径</span></a></li>
+    <li><a href="/clients/nextin/">Nextin<span>8 家品牌的 iOS 登录方式</span></a></li>
+  </ul>
+  <p>延伸阅读：<a href="/articles/what-is-third-party-import/">第三方导入是什么？</a>｜<a href="/articles/why-no-default-subscription-link/">为什么部分机场默认不提供第三方订阅链接？</a>｜<a href="/articles/ask-support-before-purchase/">购买之前为什么需要咨询第三方导入政策？</a>｜<a href="/articles/do-not-share-subscription-link/">订阅链接为什么不应该公开分享？</a></p>
+</Base>

@@ -1,0 +1,29 @@
+---
+import { logoOf, type Brand } from '../data/brands';
+import { marks } from '../data/marks';
+interface Props { brand: Brand; size?: number; eager?: boolean }
+const { brand, size = 56, eager = false } = Astro.props;
+const l = logoOf(brand);
+// 没有品牌 LOGO 素材时：优先使用本站绘制的渐变标识（src/data/marks.ts），再退回文字标识。均不是品牌官方 LOGO。
+const m = marks[brand.slug];
+const gid = `mk-${brand.slug}`;
+const label = `${brand.display} 站内绘制标识（非品牌官方 LOGO）`;
+const hue = [...brand.slug].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 360, 7);
+const ch = /^[\x00-\x7f]+$/.test(brand.display) ? brand.display.slice(0, 2).toUpperCase() : brand.display.slice(0, 1);
+---
+{l ? (
+  <img src={l.file} width={size} height={size} alt={`${brand.display} 品牌LOGO（站长提供素材）`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : m ? (
+  <svg class="mark" width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={label}>
+    <title>{label}</title>
+    <defs><linearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={m.from} /><stop offset="1" stop-color={m.to} /></linearGradient></defs>
+    <rect x=".5" y=".5" width="63" height="63" rx="7" fill="#fff" stroke="#e2e6ea" />
+    <g transform="translate(4.5 4.5) scale(.86)" fill="none" stroke={`url(#${gid})`} stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" set:html={m.body.replaceAll('url(#G)', `url(#${gid})`)} />
+  </svg>
+) : (
+  <svg class="mark" width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={label}>
+    <title>{label}</title>
+    <rect width="64" height="64" rx="10" fill={`hsl(${hue} 55% 94%)`} />
+    <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-size={ch.length > 1 ? 24 : 32} font-weight="700" fill={`hsl(${hue} 55% 32%)`} font-family="system-ui,'Microsoft YaHei',sans-serif">{ch}</text>
+  </svg>
+)}

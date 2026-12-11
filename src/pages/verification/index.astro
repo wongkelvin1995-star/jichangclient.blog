@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import { brands } from '../../data/brands';
+import { statusRecords } from '../../data/status';
+import { site } from '../../data/site';
+const rec = (s: string) => statusRecords.some((r) => r.brandId === s);
+const hasOwnTest = (b: any) => b.tests.some((t: any) => /站长实测|宽带节点实测图/.test(t.type) && !/待补充/.test(t.lines.join('')));
+const hasBrandTest = (b: any) => b.tests.some((t: any) => /品牌方/.test(t.type));
+---
+<Base title="资料核实中心 - 机场品牌资料的核实状态、来源与时间" description="资料核实中心：逐项说明品牌名称、官网、推广入口、客户端下载入口、套餐价格、节点数量、兼容性、第三方导入政策、客服与服务状态的核实级别、来源与核实时间。" path="/verification/" crumbs={[{ name: '资料核实中心', href: '/verification/' }]}>
+  <h1>资料核实中心</h1>
+  <p class="lead">资料库里有记载，不等于已经核实。本页把每一类信息的核实级别拆开说明，让读者知道哪些内容只是“有资料”，哪些经过了实际测试，哪些仍然空白。</p>
+  <Meta scope="本页描述的是全站资料的核实状态本身" />
+
+  <h2>五种核实级别</h2>
+  <div class="tw"><table>
+    <thead><tr><th>级别</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">品牌方提供</th><td>数据由品牌方给出（如品牌方提供的测速、公告），本站未独立验证</td></tr>
+      <tr><th scope="row">资料核对</th><td>与站长提供的资料库字段逐项核对一致；资料库本身由站长整理</td></tr>
+      <tr><th scope="row">实际测试</th><td>有带时间的实际测试记录（目前均为站长提供的单次测试）</td></tr>
+      <tr><th scope="row">历史资料</th><td>曾经有效、但已超过有效期或已被更新资料取代</td></tr>
+      <tr><th scope="row">待核实</th><td>没有资料，或资料不足以下结论</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>各类信息的核实状态</h2>
+  <div class="tw"><table>
+    <thead><tr><th>信息项</th><th>核实级别</th><th>来源</th><th>核实时间</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">品牌名称</th><td>资料核对</td><td class="small">资料库“基本信息”</td><td class="n">{site.libraryDate}</td><td class="small">34 家；FLYV、无忧、U1S1 的展示名与资料库中文名不同，详情页同时列出</td></tr>
+      <tr><th scope="row">品牌官网</th><td>待核实</td><td class="small">—</td><td>—</td><td class="small">资料库仅在 FLYV 一节记载了官网域名，其余品牌未单独记载，本站不自行补充</td></tr>
+      <tr><th scope="row">推广注册入口</th><td>资料核对</td><td class="small">资料库推广链接表</td><td class="n">{site.libraryDate}</td><td class="small">{brands.length} 条，由站长提供；本站未逐条检测可访问性</td></tr>
+      <tr><th scope="row">客户端下载入口</th><td>资料核对</td><td class="small">资料库“下载渠道”</td><td class="n">{site.libraryDate}</td><td class="small">均为“仅限官网”；无独立直链，版本号待核实</td></tr>
+      <tr><th scope="row">套餐价格</th><td>资料核对</td><td class="small">资料库“套餐与价格”</td><td class="n">{site.libraryDate}</td><td class="small">未与品牌当前结算页比对</td></tr>
+      <tr><th scope="row">节点数量</th><td>资料核对</td><td class="small">资料库“线路与节点”</td><td class="n">{site.libraryDate}</td><td class="small">部分品牌注明来自测速图或客户端截图统计；本站未清点</td></tr>
+      <tr><th scope="row">客户端兼容性</th><td>资料核对</td><td class="small">资料库“支持系统”</td><td class="n">{site.libraryDate}</td><td class="small">实机验证 0 项</td></tr>
+      <tr><th scope="row">第三方导入政策</th><td>资料核对</td><td class="small">资料库“订阅链接获取”等字段、2026-11-06 公告</td><td class="n">{site.libraryDate}</td><td class="small">未向品牌客服逐一求证</td></tr>
+      <tr><th scope="row">客服联系方式</th><td>资料核对</td><td class="small">资料库“客服与防骗”</td><td class="n">{site.libraryDate}</td><td class="small">仅有渠道类型，无具体链接或账号</td></tr>
+      <tr><th scope="row">服务运行状态</th><td>历史资料 / 待核实</td><td class="small">节点延迟记录</td><td class="small">见各记录</td><td class="small">{statusRecords.length} 家有单次历史记录，其余待核实</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>按品牌查看</h2>
+  <div class="tw"><table>
+    <thead><tr><th>品牌</th><th>基本资料</th><th>客户端与下载来源</th><th>客户端图标 / 截图</th><th>订阅政策</th><th>测试记录</th><th>节点状态记录</th></tr></thead>
+    <tbody>{brands.map((b) => (
+      <tr><th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th><td class="small">资料核对</td><td class="small">资料核对（版本待核实）</td><td class="small">待核实（无素材）</td><td class="small">资料核对</td>
+        <td class="small">{[hasOwnTest(b) && '实际测试（站长提供）', hasBrandTest(b) && '品牌方提供'].filter(Boolean).join('；') || '待核实（无记录）'}</td>
+        <td class="small">{rec(b.slug) ? '历史资料' : '待核实'}</td></tr>
+    ))}</tbody>
+  </table></div>
+
+  <h2>统计（由数据库计算）</h2>
+  <ul class="stats">
+    <li><b>{brands.length}</b>完成资料核对的品牌</li>
+    <li><b>{brands.length}</b>有下载来源记录的客户端条目</li>
+    <li><b>0</b>经实机验证的客户端</li>
+    <li><b>{brands.filter(hasOwnTest).length}</b>有站长实际测试记录的品牌</li>
+    <li><b>{brands.filter(hasBrandTest).length}</b>有品牌方测速数据的品牌</li>
+    <li><b>{statusRecords.length}</b>节点状态记录</li>
+  </ul>
+  <p>资料来源的具体文件见<a href="/sources/">资料来源</a>；发现错误请参见<a href="/corrections/">更正记录</a>。</p>
+</Base>

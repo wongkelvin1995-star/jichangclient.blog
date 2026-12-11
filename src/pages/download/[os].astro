@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Meta from '../../components/Meta.astro';
+import St from '../../components/St.astro';
+import Aff from '../../components/Aff.astro';
+import Logo from '../../components/Logo.astro';
+import { brands, osList, osStatusMeta, type OsKey } from '../../data/brands';
+import { osPages } from '../../data/content';
+import { site } from '../../data/site';
+
+export function getStaticPaths() { return osList.map((o) => ({ params: { os: o.key } })); }
+const key = Astro.params.os as OsKey;
+const pg = osPages[key];
+const listed = brands.filter((b) => b.os[key].status !== 'unlisted');
+const pending = brands.filter((b) => b.os[key].status === 'unlisted');
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: pg.h1, numberOfItems: listed.length,
+  itemListElement: listed.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: `${b.display}官方客户端（${pg.name}）`, url: `${site.url}/brands/${b.slug}/` })) }];
+---
+<Base title={pg.title} description={pg.desc} path={`/download/${key}/`} crumbs={[{ name: '机场客户端下载', href: '/download/' }, { name: pg.name, href: `/download/${key}/` }]} schema={schema}>
+  <h1>{pg.h1}</h1>
+  <div class="prose">{pg.intro.map((p) => <p>{p}</p>)}</div>
+  <Meta scope={`核对资料库中 34 家品牌“支持系统”字段里与 ${pg.name} 相关的记载；未进行实机安装`} />
+  <Disclosure />
+
+  <h2>资料列出支持 {pg.name} 的品牌（{listed.length} 家）</h2>
+  <div class="tw"><table>
+    <thead><tr><th>品牌</th><th>支持状态</th><th>条件 / 系统要求</th><th>官方下载来源</th><th>入口</th></tr></thead>
+    <tbody>
+      {listed.map((b) => { const s = b.os[key], m = osStatusMeta[s.status]; return (
+        <tr><th scope="row"><span style="display:inline-flex;align-items:center;gap:8px"><Logo brand={b} size={28} /><a href={`/brands/${b.slug}/`}>{b.display}</a></span></th>
+          <td><St kind={m.kind} label={m.label} /></td><td class="small">{s.note || '资料未注明版本要求'}</td>
+          <td class="small">品牌官网用户中心（需登录）</td>
+          <td class="small"><a href={`/brands/${b.slug}/#client`}>查看客户端下载</a>　<Aff brand={b} label="品牌注册入口" /></td></tr>
+      ); })}
+    </tbody>
+  </table></div>
+
+  {pending.length > 0 && (
+    <>
+      <h2>资料未列出 {pg.name} 的品牌（{pending.length} 家，待核实）</h2>
+      <p>{pending.map((b, i) => <><a href={`/brands/${b.slug}/`}>{b.display}</a>{i < pending.length - 1 && '、'}</>)}</p>
+      <p class="small muted">资料未列出不等于不支持。如需在 {pg.name} 上使用，请先向品牌客服确认是否提供客户端，或是否可以申请订阅链接使用兼容的第三方客户端。</p>
+    </>
+  )}
+
+  <h2>在 {pg.name} 上选择客户端前的核对清单</h2>
+  <ul class="list prose">{pg.checks.map((c) => <li>{c}</li>)}</ul>
+  <Notice />
+  <p>其他系统：{osList.filter((o) => o.key !== key).map((o, i, a) => <><a href={`/download/${o.key}/`}>{o.name}机场客户端</a>{i < a.length - 1 && '｜'}</>)}｜<a href="/compatibility/">完整兼容性矩阵</a></p>
+</Base>

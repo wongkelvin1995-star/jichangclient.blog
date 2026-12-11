@@ -1,0 +1,278 @@
+{
+ "checkedAt": "2026-12-11T03:57:16.330Z",
+ "method": "HTTP GET 官网首页（跟随跳转），单次请求，20 秒超时",
+ "results": [
+  {
+   "slug": "lingdongyun",
+   "host": "varnexa.lingdongaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 229,
+   "finalHost": "varnexa.lingdongaff.com"
+  },
+  {
+   "slug": "muguang",
+   "host": "varnexa.twilightaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 241,
+   "finalHost": "varnexa.twilightaff.com"
+  },
+  {
+   "slug": "breezenet",
+   "host": "edp01.breezenetaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 352,
+   "finalHost": "edp01.breezenetaff.com"
+  },
+  {
+   "slug": "feimaoyun",
+   "host": "flycat1.flycatvipaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 1459,
+   "finalHost": "sk99.fei9sjf.xyz"
+  },
+  {
+   "slug": "dalaoyun",
+   "host": "a01vipaff.dalaoyunaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 718,
+   "finalHost": "a01vipaff.dalaoyunaff.com"
+  },
+  {
+   "slug": "flyv",
+   "host": "varnexa.flyvaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 620,
+   "finalHost": "varnexa.flyvaff.com"
+  },
+  {
+   "slug": "wavenet",
+   "host": "varnexa.wavenetaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 683,
+   "finalHost": "varnexa.wavenetaff.com"
+  },
+  {
+   "slug": "yinxingren",
+   "host": "varnexa.invisibleaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 686,
+   "finalHost": "varnexa.invisibleaff.com"
+  },
+  {
+   "slug": "tiziyun",
+   "host": "tiziy01.ladderaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 735,
+   "finalHost": "tiziy01.ladderaff.com"
+  },
+  {
+   "slug": "wuyou",
+   "host": "wep01.worryfreeaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 836,
+   "finalHost": "wep01.worryfreeaff.com"
+  },
+  {
+   "slug": "firefly",
+   "host": "vip02.fireflyaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 778,
+   "finalHost": "vip02.fireflyaff.com"
+  },
+  {
+   "slug": "quanqiuyun",
+   "host": "n3oplhjnm.quanqiugttt1.club",
+   "ok": true,
+   "http": 200,
+   "ms": 1103,
+   "finalHost": "n3oplhjnm.quanqiugttt1.club"
+  },
+  {
+   "slug": "weituyun",
+   "host": "fast.v2yunvipaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 2136,
+   "finalHost": "fast.v2yunvipaff.com"
+  },
+  {
+   "slug": "lingmao",
+   "host": "vip02.civetaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 3796,
+   "finalHost": "vip02.civetaff.com"
+  },
+  {
+   "slug": "kuajie",
+   "host": "vip02.kuajieaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 5505,
+   "finalHost": "vip02.kuajieaff.com"
+  },
+  {
+   "slug": "shanyue",
+   "host": "vip02.flashleapaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 875,
+   "finalHost": "vip02.flashleapaff.com"
+  },
+  {
+   "slug": "sogoyun",
+   "host": "wzjc.sogoyunaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 1670,
+   "finalHost": "wzjc.sogoyunaff.cc"
+  },
+  {
+   "slug": "xingdaomeng",
+   "host": "vip05.xdmaffvip.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1112,
+   "finalHost": "vip05.xdmaffvip.com"
+  },
+  {
+   "slug": "guangsuyun",
+   "host": "eszqd.guangzssytt.cyou",
+   "ok": true,
+   "http": 200,
+   "ms": 985,
+   "finalHost": "eszqd.guangzssytt.cyou"
+  },
+  {
+   "slug": "u1s1",
+   "host": "pkdj7.vipaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 2280,
+   "finalHost": "pkdj7.vipaff.cc"
+  },
+  {
+   "slug": "jilianyun",
+   "host": "kdjhao.jlyvipaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1007,
+   "finalHost": "kdjhao.jlyvipaff.com"
+  },
+  {
+   "slug": "guangnianti",
+   "host": "ggmq.gntaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1035,
+   "finalHost": "ggmq.gntaff.com"
+  },
+  {
+   "slug": "yuzhouyun",
+   "host": "wzjc.yuzoucloud.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 1838,
+   "finalHost": "wzjc.yuzoucloud.cc"
+  },
+  {
+   "slug": "ermaoyun",
+   "host": "waaa.2maoyunaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 2267,
+   "finalHost": "waaa.2maoyunaff.cc"
+  },
+  {
+   "slug": "yifanyun",
+   "host": "wzjc.1flyunaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 1133,
+   "finalHost": "wzjc.1flyunaff.cc"
+  },
+  {
+   "slug": "edgenova",
+   "host": "work.edgenovaaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 1948,
+   "finalHost": "work.edgenovaaff.cc"
+  },
+  {
+   "slug": "kexinyun",
+   "host": "work.kosingaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1223,
+   "finalHost": "work.kosingaff.com"
+  },
+  {
+   "slug": "sujie",
+   "host": "work.speedworldaff.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 3033,
+   "finalHost": "work.speedworldaff.cc"
+  },
+  {
+   "slug": "kuaili",
+   "host": "work.kuailicloud.cc",
+   "ok": true,
+   "http": 200,
+   "ms": 3049,
+   "finalHost": "work.kuailicloud.cc"
+  },
+  {
+   "slug": "liulianyun",
+   "host": "a01vipaff.liulianyunaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1513,
+   "finalHost": "a01vipaff.liulianyunaff.com"
+  },
+  {
+   "slug": "shandianyun",
+   "host": "a01vipaff.shandianshuaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1535,
+   "finalHost": "a01vipaff.shandianshuaff.com"
+  },
+  {
+   "slug": "huanqiuyun",
+   "host": "a01vipaff.huanqiutiaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1575,
+   "finalHost": "a01vipaff.huanqiutiaff.com"
+  },
+  {
+   "slug": "shenxingyun",
+   "host": "a01vipaff.shenxingaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1613,
+   "finalHost": "a01vipaff.shenxingaff.com"
+  },
+  {
+   "slug": "yunjieyun",
+   "host": "a01vipaff.yunjiexianaff.com",
+   "ok": true,
+   "http": 200,
+   "ms": 1633,
+   "finalHost": "a01vipaff.yunjiexianaff.com"
+  }
+ ]
+}

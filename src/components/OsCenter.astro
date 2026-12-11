@@ -1,0 +1,110 @@
+---
+/** 首页「五大操作系统兼容性指南」模块。全部数字在构建时由品牌数据计算；文字为静态 HTML。 */
+import { osStats, type OsKey } from '../data/brands';
+
+interface Card {
+  key: OsKey; os: string; title: string; intro: string; clients: string; breakdown: (s: ReturnType<typeof osStats>) => string;
+  guide: { href: string; label: string }; type: string; source: string; cond: string;
+}
+const cards: Card[] = [
+  {
+    key: 'windows', os: 'Windows', title: 'Windows机场客户端推荐',
+    intro: '面向 Windows 电脑用户，整理各机场品牌专属客户端的支持记录与官网下载渠道。部分品牌资料注明需要 Windows 10 及以上；想改用 Clash Verge Rev 等 Clash 客户端，需先向客服申请订阅链接，常见问题见对应指南。',
+    clients: '品牌官方客户端、Clash Verge Rev',
+    breakdown: (s) => `${s.library} 家为资料库列出`,
+    guide: { href: '/clients/clash/', label: 'Clash 客户端知识' },
+    type: '品牌官方客户端；第三方为桌面图形客户端', source: '官方客户端仅限品牌官网用户中心；第三方客户端以其项目发布页为准',
+    cond: '部分品牌注明 Windows 10 及以上；第三方客户端需先取得订阅链接',
+  },
+  {
+    key: 'macos', os: 'macOS', title: 'macOS机场客户端推荐',
+    intro: '面向 MacBook 与 iMac 用户，整理 macOS 机场客户端的支持记录。部分品牌注明 macOS 10.15 及以上；只有个别品牌写明同时适配 Intel 与 Apple Silicon，其余需向客服确认。第三方客户端以取得订阅链接为前提。',
+    clients: '品牌官方客户端、Clash Verge Rev',
+    breakdown: (s) => `${s.library} 家为资料库列出`,
+    guide: { href: '/compatibility/', label: '机场客户端兼容性矩阵' },
+    type: '品牌官方客户端；第三方为桌面图形客户端', source: '官方客户端仅限品牌官网用户中心；第三方客户端以其项目发布页为准',
+    cond: '部分品牌注明 macOS 10.15 及以上；芯片适配多数未记载，需向客服确认',
+  },
+  {
+    key: 'android', os: 'Android', title: 'Android安卓机场客户端推荐',
+    intro: '面向安卓手机与平板用户，整理品牌专属 Android 客户端的支持记录。资料库对安装文件的统一记载是“仅限官网”，本站不提供 APK；部分品牌注明 Android 5.0 及以上。FlClash 等第三方软件需要订阅链接，导入条件各品牌不同。',
+    clients: '品牌官方客户端、FlClash',
+    breakdown: (s) => `${s.library} 家为资料库列出`,
+    guide: { href: '/subscription/', label: '第三方订阅导入条件' },
+    type: '品牌官方客户端；第三方为跨平台图形客户端', source: '安装文件仅限品牌官网用户中心，网盘与转发文件均非官方渠道',
+    cond: '部分品牌注明 Android 5.0 及以上；第三方客户端需先取得订阅链接',
+  },
+  {
+    key: 'ios', os: 'iOS', title: 'iOS苹果机场客户端推荐',
+    intro: '面向 iPhone 与 iPad 用户。各品牌的 iOS 登录方式差别最大：有的用品牌自有应用，有的通过 Nextin 登录；小火箭、Clash Mi 等需要订阅链接。App Store 地区与 Apple ID 要求资料未记载，请向客服确认。',
+    clients: '品牌官方客户端、Nextin、Shadowrocket 小火箭、Clash Mi',
+    breakdown: (s) => `${s.library} 家为资料库列出，${s.nextin} 家通过 Nextin 使用`,
+    guide: { href: '/clients/shadowrocket/', label: 'Shadowrocket 小火箭指南' },
+    type: '品牌自有应用或 Nextin 登录；小火箭等为第三方客户端', source: '获取方式资料未记载，需向品牌客服确认；本站不提供安装包',
+    cond: '品牌之间不通用：支持 iOS 不代表支持全部客户端；小火箭等需订阅链接',
+  },
+  {
+    key: 'linux', os: 'Linux', title: 'Linux机场客户端与兼容性指南',
+    intro: '面向 Linux 桌面用户。资料只说明品牌是否支持 Linux，没有记载发行版范围，也没有说明提供的是图形客户端还是配置文件。常见做法是用基于 Mihomo 内核的兼容客户端导入订阅，因此第三方订阅条件是选购时的重点。',
+    clients: 'Clash Verge Rev、FlClash、Mihomo 内核',
+    breakdown: (s) => `${s.library} 家为资料库列出，${s.owner} 家为站长确认`,
+    guide: { href: '/clients/clash/#variants', label: 'Clash 系客户端区别' },
+    type: '资料未说明客户端形式；第三方为 Mihomo 内核的兼容客户端', source: '向品牌客服确认提供的是客户端还是配置；第三方以其项目发布页为准',
+    cond: '发行版适配未记载；多数情况需要订阅链接',
+  },
+];
+const rows = cards.map((c) => ({ ...c, s: osStats(c.key) }));
+---
+<section class="osc" aria-labelledby="os">
+  <h2 id="os">机场客户端推荐｜五大操作系统兼容性指南</h2>
+  <p class="osc-sub">根据您使用的操作系统查找合适的机场客户端，了解不同机场品牌对Windows、macOS、Android、iOS及Linux的支持情况、软件下载渠道、第三方订阅权限及使用条件，为不同设备用户提供机场选购参考。</p>
+
+  <ul class="osc-cards">
+    {rows.map((c) => (
+      <li class="osc-card">
+        <div class="osc-head">
+          <img src={`/images/os/${c.key}.svg`} width="56" height="56" alt={`${c.os}${c.key === 'android' ? '安卓' : c.key === 'ios' ? '苹果' : ''}客户端设备示意图标`} loading="lazy" decoding="async" />
+          <div>
+            <p class="osc-os">{c.os}</p>
+            <h3><a href={`/download/${c.key}/`}>{c.title}</a></h3>
+          </div>
+        </div>
+        <p class="osc-num"><b>{c.s.declared}</b> / {c.s.total} 家品牌支持<span>资料覆盖 {c.s.pct}%</span></p>
+        <div class="osc-bar" role="img" aria-label={`${c.os}：${c.s.total} 家品牌中 ${c.s.declared} 家支持，占 ${c.s.pct}%`}><i style={`width:${c.s.pct}%`}></i></div>
+        <p class="osc-note">口径：品牌资料声明支持，其中 {c.breakdown(c.s)}；本站实机验证 {c.s.verified} 家。</p>
+        <p class="osc-intro">{c.intro}</p>
+        <p class="osc-clients"><span>代表性客户端</span>{c.clients}</p>
+        <div class="acts">
+          <a class="btn-solid" href={`/download/${c.key}/`}>查看支持 {c.os} 的品牌</a>
+          <a class="btn-line" href={c.guide.href}>{c.guide.label}</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <h3 id="os-table">操作系统与客户端对照表</h3>
+  <div class="tw"><table>
+    <caption>品牌支持数量为“品牌资料声明支持”的口径，不是本站实测通过的数量；代表性第三方客户端是常见选择，不代表每家品牌都支持</caption>
+    <thead><tr><th>操作系统</th><th>代表性客户端</th><th>品牌支持数量</th><th>客户端类型</th><th>软件来源</th><th>使用条件</th><th>详细指南</th></tr></thead>
+    <tbody>
+      {rows.map((c) => (
+        <tr>
+          <th scope="row">{c.os}</th>
+          <td class="small">{c.clients}</td>
+          <td class="n">{c.s.declared} / {c.s.total}</td>
+          <td class="small">{c.type}</td>
+          <td class="small">{c.source}</td>
+          <td class="small">{c.cond}</td>
+          <td class="small"><a href={`/download/${c.key}/`}>{c.os}机场客户端</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="small muted">统计口径：“支持”指品牌资料或站长确认的声明；{rows[0].s.missing} 家品牌的资料未填写“支持系统”字段，按“资料不足”处理，不计入支持。逐品牌明细见<a href="/compatibility/">客户端兼容性矩阵</a>。</p>
+
+  <h3 id="os-choose">如何根据操作系统选择适合自己的机场？</h3>
+  <div class="osc-prose">
+    <p>选择机场时，除了关注<a href="/pricing/">套餐价格</a>、网络线路和流量规格，也需要考虑自己使用的操作系统。不同机场品牌提供的官方客户端、第三方订阅权限及系统兼容性可能存在差异。Windows 和 macOS 用户可以重点了解桌面客户端支持情况，Android 用户需要关注软件安装来源，iOS 用户则应确认小火箭、<a href="/clients/nextin/">Nextin</a> 及其他相关客户端的实际使用条件。Linux 用户需要进一步确认品牌是否提供兼容软件或配置支持。</p>
+    <p>本站收录的品牌都以官方客户端为主要使用方式，订阅链接需要联系客服获取，所以打算使用<a href="/clients/">第三方客户端</a>的读者，建议购买前向品牌客服确认设备兼容性及套餐限制。想先比较品牌，可以从<a href="/recommend/">机场推荐</a>目录或<a href="/brands/">机场品牌详情</a>开始。</p>
+  </div>
+</section>

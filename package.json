@@ -1,0 +1,18 @@
+{
+  "name": "jichangclient-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "dev": "npm run data && astro dev",
+    "build": "npm run data && astro build",
+    "preview": "astro preview",
+    "check:site": "node scripts/check-site.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "keywords": "node scripts/generate-keyword-map.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

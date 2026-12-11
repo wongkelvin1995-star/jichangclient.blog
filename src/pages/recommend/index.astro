@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Logo from '../../components/Logo.astro';
+import Aff from '../../components/Aff.astro';
+import St from '../../components/St.astro';
+import Meta from '../../components/Meta.astro';
+import { brands, top12, others, osList, yuan, subPolicy, nextinBrands, linuxBrands } from '../../data/brands';
+import { nodeStatusOf } from '../../data/status';
+import { site } from '../../data/site';
+
+// 每个品牌的“专属客户端视角”要点，全部取自该品牌自己的资料字段
+const angle: Record<string, string> = {
+  lingdongyun: '桌面与 Android 使用官方客户端，iOS 通过 Nextin（获取方式联系客服）；资料写明所有套餐都可联系客服获取订阅链接，可用于 Clash、Mihomo 等兼容客户端。',
+  muguang: '四个平台均列为支持，订阅链接在购买套餐后联系客服开通；客服渠道为工单。',
+  breezenet: '资料给出了各系统的最低版本要求，iOS 通过 Nextin 登录；资料写明不支持退款，购买前更应确认客户端可用性。',
+  feimaoyun: '四个平台均列为支持，节点地区在资料中覆盖最广；节点延迟记录只覆盖测试套餐的 19 个节点。',
+  dalaoyun: '桌面与 Android 使用官方客户端，iOS 通过 Nextin；付款方式仅支付宝。',
+  flyv: '官方客户端内置分流规则，下载渠道明确为官网用户中心；电视盒子、软路由需先咨询客服；品牌方提供节点超时检测站点。',
+  wavenet: '资料给出了各系统最低版本要求；客服渠道为 Telegram 真人客服与工单；节点延迟实测数据尚待补充。',
+  yinxingren: '资料库“支持系统”字段直接列出 Linux；一次性流量包限 1—3 台设备，与周期套餐不同。',
+  tiziyun: '资料写明四个平台均为官方自研客户端，并列出订阅链接可用于 Clash、Clash Verge、Shadowrocket、sing-box。',
+  wuyou: '四个平台均列为支持，订阅链接在购买后联系客服开通；7×24 小时在线客服，夜间由 AI 客服值守。',
+  firefly: '资料给出了各系统最低版本要求；订阅链接不在用户中心显示，需联系客服获取。',
+  quanqiuyun: '除四个主流平台外资料还列出路由器；暂无测速或节点检测记录。',
+};
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '机场推荐（站长指定展示顺序）', numberOfItems: top12.length,
+  itemListElement: top12.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.display, url: `${site.url}/brands/${b.slug}/` })) }];
+---
+<Base title="机场推荐 - 专属客户端、网络稳定性与机场品牌对比" description="机场推荐专题：从品牌专属客户端、支持系统、第三方导入条件、最低套餐价格与历史检测记录五个角度对比 12 家机场品牌，并说明各品牌适合的使用需求。" path="/recommend/" crumbs={[{ name: '机场推荐', href: '/recommend/' }]} schema={schema}>
+  <h1>机场推荐</h1>
+  <p class="subtitle">从专属客户端出发，对比 12 家机场品牌的服务特点</p>
+  <Meta scope="核对资料库中前 12 家品牌的客户端、套餐、订阅链接与测试记录字段；未做统一性能测试" />
+  <Disclosure />
+  <div class="prose">
+    <p>多数机场推荐内容以线路和价格为主线。本专题换一个角度：先看品牌自己提供什么客户端、支持哪些设备、第三方导入要满足什么条件，再看价格与检测记录。原因很简单——同样的套餐，如果在读者的设备上没有合适的客户端，或者拿不到所需的订阅链接，其余参数就失去了意义。</p>
+    <p>下面 12 家品牌的先后顺序由站长指定，属于推荐展示顺序。本站没有对它们做过统一环境下的性能测试，因此不提供评分，也不把顺序解释为性能高低。</p>
+  </div>
+
+  <h2 id="how">阅读本专题的四个步骤</h2>
+  <ol class="list prose">
+    <li><strong>先确认设备</strong>：在<a href="/compatibility/">客户端兼容性</a>里查看目标品牌是否列出了你的系统，iOS 与 Linux 用户尤其要看清使用条件。</li>
+    <li><strong>再确认使用方式</strong>：打算用品牌专属客户端，还是 Clash、Shadowrocket 等第三方客户端？后者需要订阅链接，见<a href="/subscription/policy/">订阅权限政策</a>。</li>
+    <li><strong>然后比较价格</strong>：在<a href="/pricing/">套餐价格</a>里对比月付、年付与年付折月价，注意低价套餐未必具备第三方导入权限。</li>
+    <li><strong>最后参考记录</strong>：<a href="/status/nodes/">节点状态</a>与<a href="/speedtest/">测速记录</a>都是历史数据，只能作为参考，建议先购买短周期套餐自行验证。</li>
+  </ol>
+
+  <h2 id="list">前 12 家品牌的客户端与服务特点</h2>
+  {top12.map((b) => { const p = subPolicy(b), v = nodeStatusOf(b.slug); return (
+    <section class="box" id={b.slug}>
+      <h3 style="margin-top:0"><span style="display:inline-flex;align-items:center;gap:10px"><Logo brand={b} size={40} />{b.order}. <a href={`/brands/${b.slug}/`}>{b.display}</a></span></h3>
+      <p><strong>品牌定位：</strong>{b.positioning}</p>
+      <p><strong>客户端特点：</strong>{angle[b.slug]}</p>
+      <p><strong>适用需求：</strong>{(b.basic['适合人群'] && b.basic['适合人群'].length > 6 && !/哪些用户/.test(b.basic['适合人群'])) ? b.basic['适合人群'] : '见品牌详情页的品牌介绍'}</p>
+      <div class="tw"><table><tbody>
+        <tr><th>最低月付</th><td>{b.minMonthly ? `${b.minMonthly.name} ${yuan(b.minMonthly.prices['月付'])}（${b.minMonthly.traffic}）` : '暂无资料'}</td>
+            <th>最低年付</th><td>{b.minYearly ? `${b.minYearly.name} ${yuan(b.minYearly.prices['年付'])}（${b.minYearly.traffic}）` : '暂无资料'}</td></tr>
+        <tr><th>资料列出的系统</th><td>{osList.filter((o) => b.os[o.key].status !== 'unlisted').map((o) => o.name + (/Nextin/.test(b.os[o.key].note) ? '（通过 Nextin）' : '')).join('、')}</td>
+            <th>第三方导入</th><td>{p.access}</td></tr>
+        <tr><th>节点检测记录</th><td><St kind={v.kind} label={v.label} /> <span class="small">{v.record ? `${v.record.checkedAtNote}：已测 ${v.record.totalMonitored}，响应 ${v.record.onlineCount}` : '暂无检测记录'}</span></td>
+            <th>客服渠道</th><td>{b.support['客服渠道'] || '暂无资料'}</td></tr>
+      </tbody></table></div>
+      <p class="acts"><a class="btn-line" href={`/brands/${b.slug}/`}>查看{b.display}完整资料</a><a class="btn-line" href={`/brands/${b.slug}/#client`}>查看客户端下载</a><Aff brand={b} label="查看品牌套餐" /></p>
+    </section>
+  ); })}
+
+  <h2 id="needs">按需求缩小范围</h2>
+  <div class="tw"><table>
+    <thead><tr><th>使用需求</th><th>资料中可对应的品牌</th><th>依据与提醒</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">需要 Linux 客户端</th><td>{linuxBrands().filter((b) => b.order <= 12).map((b, i, a) => <><a href={`/brands/${b.slug}/`}>{b.display}</a>{i < a.length - 1 && '、'}</>)}</td><td class="small">前 12 家中隐形人的资料直接列出 Linux，其余为站长确认支持（2026-12-11）；全部 {brands.length} 家中支持 Linux 的还有{linuxBrands().filter((b) => b.order > 12).map((b, i, a) => <><a href={`/brands/${b.slug}/`}>{b.display}</a>{i < a.length - 1 && '、'}</>)}。其余品牌没有记载，可询问客服或申请订阅链接使用第三方客户端。</td></tr>
+      <tr><th scope="row">iOS 希望使用品牌自研应用</th><td><a href="/brands/tiziyun/">梯子云</a></td><td class="small">资料写明四个平台均为官方自研客户端；其余品牌的 iOS 应用形式资料未说明。</td></tr>
+      <tr><th scope="row">iOS 可接受通过 Nextin 使用</th><td><a href="/brands/lingdongyun/">灵动云</a>、<a href="/brands/breezenet/">微风网络</a>、<a href="/brands/dalaoyun/">大佬云</a></td><td class="small">前 12 家中这三家的 iOS 端通过 Nextin（灵动云注明获取方式联系客服）；全部 {brands.length} 家中共 {nextinBrands().length} 家如此记载。详见 <a href="/clients/nextin/">Nextin</a>。</td></tr>
+      <tr><th scope="row">需要路由器使用</th><td><a href="/brands/quanqiuyun/">全球云</a></td><td class="small">资料的支持系统字段列出路由器；FLYV 写明软路由需先咨询客服。</td></tr>
+      <tr><th scope="row">计划使用 Clash 等第三方客户端</th><td>12 家资料均记为“支持”，但都需要联系客服</td><td class="small">没有任何一家在用户中心默认显示订阅链接；灵动云写明所有套餐都可联系客服获取，其余品牌未列出档位限制，购买前仍应向客服确认。</td></tr>
+      <tr><th scope="row">重视可查的节点检测记录</th><td><a href="/brands/lingdongyun/">灵动云</a>、<a href="/brands/muguang/">暮光加速</a>、<a href="/brands/feimaoyun/">飞猫云</a>、<a href="/brands/flyv/">FLYV</a>、<a href="/brands/yinxingren/">隐形人</a>、<a href="/brands/tiziyun/">梯子云</a></td><td class="small">这 6 家有单次历史延迟记录，见<a href="/stable/">稳定机场推荐</a>；记录不代表当前状态。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="others">资料库收录的其他 {others.length} 家品牌</h2>
+  <p>以下品牌同样收录于资料库，按资料库顺序排列，不属于站长指定的前 12 家展示顺序。各品牌的完整资料见对应详情页。</p>
+  <div class="tw"><table>
+    <thead><tr><th>品牌</th><th>核心定位（品牌方资料）</th><th>最低月付</th><th>资料列出的系统</th><th>第三方导入</th><th>入口</th></tr></thead>
+    <tbody>
+      {others.map((b) => (
+        <tr><th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th><td class="small">{b.positioning}</td>
+          <td class="n">{b.minMonthly ? `${yuan(b.minMonthly.prices['月付'])}（${b.minMonthly.traffic}）` : '暂无资料'}</td>
+          <td class="small">{b.osFieldMissing ? '资料未填写该字段' : osList.filter((o) => b.os[o.key].status !== 'unlisted').map((o) => o.name + (/Nextin/.test(b.os[o.key].note) ? '（通过 Nextin）' : '')).join('、')}</td>
+          <td class="small">{subPolicy(b).kind === 'A' ? '需联系客服获取订阅链接' : '购买后联系客服开通'}</td>
+          <td class="small"><a href={`/brands/${b.slug}/#client`}>查看客户端下载</a><br /><Aff brand={b} label="查看品牌套餐" /></td></tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2 id="sub">第三方导入提示</h2>
+  <Notice />
+
+  <h2 id="limit">本专题的局限</h2>
+  <ul class="list prose">
+    <li>全部信息来自站长提供的 {site.libraryDate} 版资料库，属于“资料核对”，不是本站的实机测试结论。</li>
+    <li>本站与所列品牌存在推广合作关系，展示顺序由站长指定。</li>
+    <li>品牌的价格、客户端与订阅政策可能在资料版本日期之后发生变化，请以品牌官网与官方客服为准。</li>
+  </ul>
+</Base>

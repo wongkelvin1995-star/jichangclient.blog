@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import OsMatrix from '../../components/OsMatrix.astro';
+import { brands, osList } from '../../data/brands';
+const cnt = (k: any, s: string) => brands.filter((b) => (b.os as any)[k].status === s).length;
+---
+<Base title="机场客户端兼容性 - 34 家品牌操作系统支持矩阵" description="机场客户端兼容性矩阵：逐一列出 34 家机场品牌专属客户端对 Windows、macOS、Android、iOS、Linux 及路由器的支持状态、系统版本要求与使用条件。" path="/compatibility/" crumbs={[{ name: '客户端兼容性', href: '/compatibility/' }]}>
+  <h1>机场客户端兼容性</h1>
+  <p class="lead">兼容性矩阵把各品牌资料中的“支持系统”字段拆解到每个操作系统。不同品牌的支持范围并不相同，本站不默认任何品牌支持全部五个系统。</p>
+  <Meta scope="逐品牌拆解资料库“支持系统”字段；所有状态均为资料核对，实机验证为 0 项" />
+
+  <h2>汇总</h2>
+  <div class="tw"><table>
+    <thead><tr><th>系统</th><th>品牌方明确支持</th><th>其中通过 Nextin 使用</th><th>待核实（资料未列出）</th><th>已实际验证</th></tr></thead>
+    <tbody>{osList.map((o) => <tr><th scope="row"><a href={`/download/${o.key}/`}>{o.name}</a></th><td>{cnt(o.key, 'supported')}</td><td>{brands.filter((b) => /Nextin/.test(b.os[o.key].note)).length}</td><td>{cnt(o.key, 'unlisted')}</td><td>0</td></tr>)}</tbody>
+  </table></div>
+
+  <h2>完整矩阵</h2>
+  <OsMatrix list={brands} />
+
+  <h2>读表时需要注意的三点</h2>
+  <ul class="list prose">
+    <li><strong>iOS 的“支持”含义不同</strong>：灵动云、微风网络、大佬云的 iOS 端通过 Nextin 使用，属于有条件支持；梯子云写明为官方自研客户端；其余品牌未说明 iOS 应用的具体形式。详见 <a href="/download/ios/">iOS 机场客户端</a>。</li>
+    <li><strong>最低系统版本只有部分品牌给出</strong>：微风网络、浪网、Firefly、跨界云注明了版本要求，其他品牌未注明，不代表没有要求。</li>
+    <li><strong>客户端版本与系统版本的对应关系未知</strong>：资料库没有记载任何客户端版本号，升级系统后是否仍然兼容，需要向品牌客服确认。</li>
+  </ul>
+  <p>相关：<a href="/official-clients/">品牌专属客户端目录</a>｜<a href="/download/">官方下载来源</a>｜<a href="/verification/">资料核实中心</a></p>
+</Base>

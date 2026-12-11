@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { articleGroups, ymd } from '../../data/content';
+const all = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '机场客户端原创文章', numberOfItems: all.length,
+  itemListElement: all.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.title, url: `${site.url}/articles/${a.id}/` })) }];
+---
+<Base title="机场客户端原创文章 - 客户端、下载来源、订阅政策与状态研究" description="机场客户端原创文章目录：围绕品牌专属客户端、软件下载来源、设备兼容性、第三方导入政策与服务器状态撰写的研究文章，由资料中心统一维护并注明资料来源与核实范围。" path="/articles/" crumbs={[{ name: '原创文章', href: '/articles/' }]} schema={schema}>
+  <h1>机场客户端原创文章</h1>
+  <p class="lead">目前已发布 {all.length} 篇，分为五组。文章由{site.maintainer}统一维护，采用资料研究的第三方视角，不包含个人使用体验；每篇文末附有资料局限说明。</p>
+  {Object.entries(articleGroups).map(([g, name]) => { const list = all.filter((a) => a.data.group === g); return list.length > 0 && (
+    <section id={`g-${g}`}>
+      <h2>{name}</h2>
+      {list.map((a) => (
+        <div class="box"><h3 style="margin-top:0"><a href={`/articles/${a.id}/`}>{a.data.title}</a></h3><p>{a.data.description}</p>
+        <p class="small muted">发布 <time datetime={ymd(a.data.pubDate)}>{ymd(a.data.pubDate)}</time>｜资料核实 <time datetime={ymd(a.data.verifiedDate)}>{ymd(a.data.verifiedDate)}</time></p></div>
+      ))}
+    </section>
+  ); })}
+</Base>

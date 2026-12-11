@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Meta from '../../components/Meta.astro';
+import Aff from '../../components/Aff.astro';
+import { brands, osList, clientEntry } from '../../data/brands';
+---
+<Base title="机场客户端下载 - 各品牌官方下载来源与安全核实说明" description="机场客户端下载来源索引：逐一记录 34 家机场品牌官方客户端的下载渠道、发布主体、是否需要登录与核实日期。本站不托管安装包，也不提供来源不明的下载链接。" path="/download/" crumbs={[{ name: '机场客户端下载', href: '/download/' }]}>
+  <h1>机场客户端下载</h1>
+  <p class="subtitle">官方下载来源索引与核实说明</p>
+  <div class="prose">
+    <p>本页回答一个具体问题：各机场品牌的专属客户端应该从哪里下载。资料库对 34 家品牌给出的答案一致——<strong>下载渠道仅限品牌官网</strong>，通常位于登录后的用户中心；网上出售的订阅链接或网盘分发的客户端均非官方渠道。</p>
+    <p>因此，本站<strong>不提供任何安装包直链，也不托管安装包</strong>。下表记录每个品牌的下载来源信息；“品牌注册入口”是本站的推广链接，用于进入品牌官网注册，它不是软件下载链接。</p>
+  </div>
+  <Meta scope="核对资料库中 34 家品牌的“下载渠道”“使用方式”字段；未取得安装包、未核对版本号、未做安全检测" />
+  <Disclosure />
+
+  <h2 id="os">按操作系统查看</h2>
+  <ul class="os-tiles">
+    {osList.map((o) => <li><a href={`/download/${o.key}/`}>{o.name}机场客户端<span>资料列出支持：{brands.filter((b) => b.os[o.key].status !== 'unlisted').length} 家</span></a></li>)}
+  </ul>
+
+  <h2 id="index">官方下载来源索引</h2>
+  <div class="tw"><table>
+    <caption>有效下载来源记录 {brands.length} 条，均为“品牌官网用户中心”；独立安装包直链 0 条</caption>
+    <thead><tr><th>品牌</th><th>客户端</th><th>官方下载来源</th><th>发布主体</th><th>需要登录</th><th>软件版本</th><th>维护状态</th><th>最近核实</th><th>入口</th></tr></thead>
+    <tbody>
+      {brands.map((b) => { const c = clientEntry(b); return (
+        <tr><th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th><td class="small">{c.name}</td><td class="small">{c.channel}</td><td class="small">{b.display}品牌方</td><td class="small">是</td><td class="small">待核实</td><td class="small">待核实</td>
+          <td class="n small"><time datetime={b.libraryDate}>{b.libraryDate}</time></td>
+          <td class="small"><a href={`/brands/${b.slug}/#client`}>查看客户端下载</a><br /><Aff brand={b} label="品牌注册入口" /></td></tr>
+      ); })}
+    </tbody>
+  </table></div>
+
+  <h2 id="verify">如何核实下载入口是否官方</h2>
+  <ol class="list prose">
+    <li><strong>从品牌官网进入</strong>：注册并登录后，在用户中心寻找客户端下载区域，而不是通过搜索引擎直接搜索安装包。</li>
+    <li><strong>向官方客服求证</strong>：对下载页面有疑问时，通过官网内的工单或在线客服确认。各品牌的客服渠道见<a href="/support/">品牌客服咨询</a>。</li>
+    <li><strong>拒绝二手分发</strong>：网盘、群文件、论坛附件中的“某某机场客户端”都不是官方渠道。</li>
+    <li><strong>留意登录要求</strong>：资料记载的使用方式是“账号登录即可连接”。要求输入他人账号、或索要账号密码的“客服”都应警惕。</li>
+  </ol>
+
+  <h2 id="safety">关于软件安全</h2>
+  <div class="box prose">
+    <p>本站没有对任何品牌客户端做过安全检测，因此不展示检测结果，也不因为软件来自品牌官网就承诺其绝对安全。资料库中“官网客户端由官方统一发布和更新，同样可以安全使用”是品牌方的表述，本站仅如实转述。</p>
+    <p>本站同样不提供下载数量与评价类数据，因为没有真实来源。</p>
+  </div>
+  <p>延伸阅读：<a href="/articles/identify-official-download-entry/">如何辨别机场客户端官方软件下载入口？</a>｜<a href="/articles/download-entry-vs-affiliate-entry/">软件下载入口与推广注册入口有什么区别？</a></p>
+</Base>

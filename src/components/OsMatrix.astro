@@ -1,0 +1,21 @@
+---
+import { osList, osStatusMeta, type Brand } from '../data/brands';
+import St from './St.astro';
+interface Props { list: Brand[]; caption?: string }
+const { list, caption = '客户端设备兼容性对比（依据品牌资料字段整理，本站未逐一实际安装验证）' } = Astro.props;
+---
+<div class="tw"><table>
+  <caption>{caption}</caption>
+  <thead><tr><th>品牌</th>{osList.map((o) => <th><a href={`/download/${o.key}/`}>{o.name}</a></th>)}<th>其他设备</th><th>资料原文</th></tr></thead>
+  <tbody>
+    {list.map((b) => (
+      <tr>
+        <th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th>
+        {osList.map((o) => { const s = b.os[o.key]; const m = osStatusMeta[s.status]; return <td><St kind={m.kind} label={m.label} />{s.note && <div class="small muted">{s.note}</div>}</td>; })}
+        <td class="small">{b.otherDevices ? <><span class="st ok">已核实</span><div>资料列出：{b.otherDevices}</div></> : b.osFieldMissing ? '资料未填写' : <><span class="st ok">已核实</span><div class="muted">资料未列出其他设备</div></>}</td>
+        <td class="small">{b.client['支持系统'] || '暂无资料'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table></div>
+<p class="small muted">状态说明：“品牌方明确支持”＝品牌资料的“支持系统”字段列出该系统；部分品牌的 iOS 端通过 Nextin 使用，同样标为“品牌方明确支持”，使用方式写在状态下方；“待核实”＝资料未列出该系统，本站不默认支持或不支持；“已实际验证”目前为 0 项，本站尚未进行实机安装测试。</p>

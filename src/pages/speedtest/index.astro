@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import { brands, speedImageOf } from '../../data/brands';
+import { recordOf } from '../../data/status';
+
+const field = (lines: string[], re: RegExp) => (lines.map((l) => l.trim()).find((l) => re.test(l)) || '').replace(re, '').trim();
+const rows = brands.flatMap((b) => b.tests.map((t) => {
+  const pending = /待补充/.test(t.lines.join(''));
+  const who = /品牌方/.test(t.type) ? '品牌方提供' : '站长提供';
+  const speed = t.lines.map((l) => l.trim()).find((l) => /^下载\s*[\d.]+/.test(l)) || '';
+  return { b, t, pending, who,
+    tool: field(t.lines, /^测试工具[：:]/) || (t.type === '宽带节点实测图' ? '客户端内节点延迟测试' : '资料未注明'),
+    net: field(t.lines, /^测试(网络|线路)[：:]/) || (t.type === '宽带节点实测图' ? '中国测试（不含具体地区）' : '资料未注明'),
+    node: field(t.lines, /^测试节点[：:]/) || field(t.lines, /^节点[：:]/) || '见明细',
+    speed: speed || '—' };
+}));
+const real = rows.filter((r) => !r.pending);
+const imgs = brands.filter((b) => speedImageOf(b.slug));
+---
+<Base title="机场节点测速 - 真实测速记录、延迟整理图与测试局限说明" description="机场节点测速研究中心：汇总资料库中全部测速与检测记录，标明数据由站长还是品牌方提供、测试工具、网络环境与节点，附节点延迟整理图及测试局限说明。" path="/speedtest/" crumbs={[{ name: '节点测速', href: '/speedtest/' }]}>
+  <h1>机场节点测速研究中心</h1>
+  <p class="lead">本页汇总资料库中的全部测速与检测记录，共 {real.length} 条有效记录，涉及 {new Set(real.map((r) => r.b.slug)).size} 家品牌。每条记录都标明数据提供方；本站没有自行复测，也不把任何一条历史记录描述为当前状态。</p>
+  <Meta scope="资料库第十节的全部测试条目；数据提供方为站长或品牌方，本站未复测" />
+
+  <h2 id="all">测速与检测记录总表</h2>
+  <div class="tw"><table>
+    <thead><tr><th>品牌</th><th>记录类型</th><th>数据提供方</th><th>测试时间</th><th>测试工具</th><th>网络 / 线路</th><th>节点</th><th>速度与延迟</th></tr></thead>
+    <tbody>{real.map((r) => (
+      <tr><th scope="row"><a href={`/brands/${r.b.slug}/#tests`}>{r.b.display}</a></th><td class="small">{r.t.type}</td><td class="small">{r.who}</td><td class="small">{r.t.when || '资料未注明'}</td><td class="small">{r.tool}</td><td class="small">{r.net}</td><td class="small">{r.node}</td><td class="small">{r.speed}</td></tr>
+    ))}</tbody>
+  </table></div>
+  <p class="small muted">客户端名称、软件版本、测试设备与丢包率在绝大多数记录中没有注明，表中不作补充。未注明客户端名称的记录，不能认定使用了品牌专属客户端。完整原文见各品牌详情页的“测速与检测记录”。</p>
+
+  <h2 id="images">节点延迟整理图（{imgs.length} 张）</h2>
+  <p class="prose">以下图片由站长提供，是依据客户端节点延迟测试数据制作的整理图，不是原始客户端截图，也不含账号、订阅链接等信息。图中的时段建议与适用人群文字为素材原有内容，不代表本站测试结论。</p>
+  {imgs.map((b) => { const img = speedImageOf(b.slug), r = recordOf(b.slug); return (
+    <figure id={b.slug}>
+      <a href={img.file}><img src={img.file} width={img.width} height={img.height} loading="lazy" decoding="async" alt={`${b.display}客户端节点延迟整理图：${r ? `${r.checkedAtNote}，已测 ${r.totalMonitored} 个节点，响应 ${r.onlineCount} 个，超时 ${r.offlineCount} 个` : '历史记录'}`} /></a>
+      <figcaption><strong>{b.display}节点延迟整理图</strong>（点击查看大图）。{r && `检测时间：${r.checkedAtNote}；已测 ${r.totalMonitored} 个节点，响应 ${r.onlineCount} 个，超时 ${r.offlineCount} 个。`}来源：站长提供；使用许可：站长授权本站使用。延迟不等于下载速度，不代表长期在线率。<a href={`/brands/${b.slug}/#tests`}>查看{b.display}全部记录</a></figcaption>
+    </figure>
+  ); })}
+
+  <h2 id="limits">测试局限说明</h2>
+  <ul class="list prose">
+    <li><strong>品牌方提供的测速</strong>多使用高带宽测试线路（例如微风网络的记录注明为 9 Gbps 测试线路），读数反映节点带宽上限，不代表家庭宽带下的日常速度。</li>
+    <li><strong>站长实测</strong>为单一网络、单一时刻的结果，同一节点在不同时间可能差异很大（灵动云两次实测的下载速度即相差一个数量级）。</li>
+    <li><strong>节点延迟记录</strong>只反映响应时间，测试地点仅标注为“中国测试”，没有省市与运营商信息。</li>
+    <li>全部记录都早于本页发布日期，属于历史资料。</li>
+  </ul>
+  <p>相关：<a href="/status/nodes/">节点在线状态</a>｜<a href="/stable/">稳定机场推荐</a>｜<a href="/articles/speedtest-image-not-permanent-status/">测速图为什么不能代表永久在线状态？</a></p>
+</Base>

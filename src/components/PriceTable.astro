@@ -1,0 +1,23 @@
+---
+import { yuan, perMonth, subPolicy, type Brand } from '../data/brands';
+interface Props { list: Brand[]; full?: boolean }
+const { list, full = false } = Astro.props;
+---
+<div class="tw"><table>
+  <caption>套餐价格及权限对比（价格来自资料库第三节，实付金额以各品牌结算页为准；年付折月价＝年付总价÷12）</caption>
+  <thead><tr>
+    <th>品牌</th><th>最低月付套餐</th><th>月付价</th><th>流量</th><th>最低年付套餐</th><th>年付价</th><th>年付折月价</th>
+    {full && <><th>专属客户端</th><th>第三方导入权限</th><th>是否需额外申请</th></>}
+  </tr></thead>
+  <tbody>
+    {list.map((b) => { const m = b.minMonthly, y = b.minYearly, p = subPolicy(b); return (
+      <tr>
+        <th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th>
+        <td>{m ? m.name : '暂无资料'}</td><td class="n">{yuan(m?.prices['月付'])}</td><td class="n">{m?.traffic || '暂无资料'}</td>
+        <td>{y ? y.name : '暂无资料'}{y && <div class="small muted">{y.traffic}</div>}</td><td class="n">{yuan(y?.prices['年付'])}</td><td class="n">{perMonth(y?.prices['年付'])}</td>
+        {full && <><td class="small">{b.client['使用方式'] || '暂无资料'}</td><td class="small">{p.supports}</td><td class="small">{p.needApply}；{p.planLimit}</td></>}
+      </tr>
+    ); })}
+  </tbody>
+</table></div>
+<p class="small muted">“最低月付 / 年付套餐”仅在计费周期与流量明确的周期套餐、年付小包中选取，不含定制专线、限时活动与一次性流量包。低价套餐不代表自动具备第三方导入权限，购买前请向品牌客服确认所需客户端权限。</p>

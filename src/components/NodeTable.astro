@@ -1,0 +1,26 @@
+---
+import { type Brand } from '../data/brands';
+import { nodeStatusOf, siteReachability, clientService } from '../data/status';
+import St from './St.astro';
+interface Props { list: Brand[]; three?: boolean }
+const { list, three = false } = Astro.props;
+---
+<div class="tw"><table>
+  <caption>状态记录（“已核实”指资料或单次检查已核对，不是实时监控；节点检测均为站长提供的单次历史记录）</caption>
+  <thead><tr>
+    <th>品牌</th>{three && <><th>官网可达性</th><th>客户端服务</th></>}<th>节点状态</th><th>已测 / 响应 / 超时</th><th>检测时间</th><th>监测范围</th><th>超时节点</th>
+  </tr></thead>
+  <tbody>
+    {list.map((b) => { const v = nodeStatusOf(b.slug); const r = v.record; return (
+      <tr>
+        <th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th>
+        {three && (() => { const s = siteReachability(b.slug), c = clientService(b.slug); return <><td><St kind={s.kind} label={s.label} title={s.detail} /><div class="small muted">{s.kind === 'ok' ? '当次可访问' : '访问未成功'}</div></td><td><St kind={c.kind} label={c.label} title={c.detail} /><div class="small muted">资料核实</div></td></>; })()}
+        <td><St kind={v.kind} label={v.label} title={v.detail} />{v.basis === 'history' && <div class="small muted">检测记录结论：{v.atCheck}</div>}{v.basis === 'library' && <div class="small muted">资料核实，无检测记录</div>}</td>
+        <td class="n">{r ? `${r.totalMonitored} / ${r.onlineCount} / ${r.offlineCount}` : '暂无记录'}</td>
+        <td class="small">{r ? r.checkedAtNote : '—'}</td>
+        <td class="small">{r ? r.coverageNote : '暂无检测记录'}</td>
+        <td class="small">{r ? r.timeoutNodes : '—'}</td>
+      </tr>
+    ); })}
+  </tbody>
+</table></div>

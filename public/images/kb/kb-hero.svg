@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#dfe8f2"/></linearGradient>
+    <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fb2de"/><stop offset="1" stop-color="#245b88"/></linearGradient>
+  </defs>
+  <rect width="1200" height="280" fill="url(#bg)"/>
+  <g fill="none" stroke="#c9d6e4" stroke-width="1"><path d="M0 70h1200M0 140h1200M0 210h1200M200 0v280M400 0v280M600 0v280M800 0v280M1000 0v280"/></g>
+  <g fill="none" stroke="url(#ln)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"><path d="M330 140h150M720 140h150"/></g>
+  <g fill="#245b88"><path d="M474 130l16 10-16 10zM864 130l16 10-16 10z"/></g>
+  <!-- 订阅链接 -->
+  <g transform="translate(130 70)">
+    <rect width="200" height="140" rx="12" fill="#fff" stroke="#b9c9da" stroke-width="2"/>
+    <g fill="none" stroke="#245b88" stroke-width="5" stroke-linecap="round"><rect x="52" y="34" width="56" height="34" rx="17"/><rect x="92" y="34" width="56" height="34" rx="17"/></g>
+    <text x="100" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#203b57">订阅链接</text>
+    <text x="100" y="126" text-anchor="middle" font-size="13" fill="#5a6470">由品牌方提供</text>
+  </g>
+  <!-- 第三方客户端 -->
+  <g transform="translate(490 50)">
+    <rect width="220" height="180" rx="14" fill="#203b57"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="30" width="80" height="54" rx="5"/><path d="M62 96h36M80 84v12"/><rect x="140" y="30" width="40" height="66" rx="7"/><path d="M155 86h10"/></g>
+    <text x="110" y="132" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">第三方客户端</text>
+    <text x="110" y="156" text-anchor="middle" font-size="13" fill="#c9d9ea">Clash · Shadowrocket · Nextin</text>
+  </g>
+  <!-- 节点 -->
+  <g transform="translate(880 70)">
+    <rect width="200" height="140" rx="12" fill="#fff" stroke="#b9c9da" stroke-width="2"/>
+    <g fill="none" stroke="#245b88" stroke-width="3"><path d="M100 50L64 30M100 50l40-18M100 50L70 74M100 50l36 22"/></g>
+    <g fill="#245b88"><circle cx="100" cy="50" r="9"/><circle cx="64" cy="30" r="6"/><circle cx="140" cy="32" r="6"/><circle cx="70" cy="74" r="6"/><circle cx="136" cy="72" r="6"/></g>
+    <text x="100" y="108" text-anchor="middle" font-size="20" font-weight="700" fill="#203b57">节点线路</text>
+    <text x="100" y="128" text-anchor="middle" font-size="13" fill="#5a6470">连接与规则管理</text>
+  </g>
+</svg>

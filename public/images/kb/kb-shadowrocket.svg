@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#dfe8f2"/></linearGradient></defs>
+  <rect width="480" height="220" fill="url(#b)"/>
+  <g fill="none" stroke="#c9d6e4"><path d="M0 55h480M0 110h480M0 165h480M120 0v220M240 0v220M360 0v220"/></g>
+  <!-- 手机与平板轮廓 -->
+  <g fill="#fff" stroke="#245b88" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="120" y="36" width="78" height="150" rx="12"/><path d="M148 172h22" fill="none"/>
+    <rect x="232" y="50" width="150" height="122" rx="10"/><path d="M370 104v14" fill="none"/>
+  </g>
+  <!-- 订阅条目与导入箭头 -->
+  <g fill="none" stroke="#7fb2de" stroke-width="3" stroke-linecap="round"><path d="M136 70h46M136 88h34M136 106h46M136 124h28"/><path d="M252 80h84M252 98h64M252 116h84M252 134h50"/></g>
+  <g fill="#203b57"><circle cx="352" cy="80" r="5"/><circle cx="352" cy="98" r="5"/><circle cx="352" cy="116" r="5"/></g>
+  <g fill="none" stroke="#203b57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M64 110h36M88 98l12 12-12 12"/></g>
+</svg>

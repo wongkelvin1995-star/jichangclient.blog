@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import { brands, subPolicy } from '../../data/brands';
+---
+<Base title="机场客服咨询 - 各品牌官方客服渠道、服务时间与退款政策" description="机场品牌客服咨询信息：汇总 34 家机场品牌资料记载的官方客服渠道、服务时间、退款与试用政策、付款方式，以及第三方导入的咨询方式。本站不是任何品牌的官方客服。" path="/support/" crumbs={[{ name: '品牌客服咨询', href: '/support/' }]}>
+  <h1>机场品牌客服咨询信息</h1>
+  <div class="notice"><strong class="t">本站不是任何机场品牌的官方客服</strong><p>本站是品牌资料与客户端导航网站，不代表任何品牌，也无法处理订单、退款或账号问题。下表仅汇总资料库记载的客服渠道类型；客服入口位于各品牌官网或客户端内，资料库没有提供可直接点击的客服链接或账号，本站也不自行添加。</p></div>
+  <Meta scope="核对资料库“客服与防骗”一节；未实际联系各品牌客服验证响应时间" />
+
+  <h2>各品牌客服与售后政策</h2>
+  <div class="tw"><table>
+    <thead><tr><th>品牌</th><th>客服渠道</th><th>服务时间</th><th>退款政策</th><th>试用</th><th>付款方式</th><th>第三方导入咨询方式</th></tr></thead>
+    <tbody>{brands.map((b) => (
+      <tr><th scope="row"><a href={`/brands/${b.slug}/#support`}>{b.display}</a></th>
+        {['客服渠道', '客服时间', '退款', '试用', '付款方式'].map((k) => <td class="small">{b.support[k] || '资料未记载'}</td>)}
+        <td class="small">{subPolicy(b).access}</td></tr>
+    ))}</tbody>
+  </table></div>
+  <p class="small muted">资料核实时间：{brands[0].libraryDate}（资料库版本日期）。支持范围方面，灵动云的资料写明客服可协助安装、节点切换、DNS、TUN、iOS 客户端及连接异常；其他品牌未列出支持范围。</p>
+
+  <h2>联系客服时怎么问更有效</h2>
+  <ol class="list prose">
+    <li><strong>购买前</strong>：说明自己的设备系统与想用的客户端，询问是否支持、如何获取，以及所选套餐是否可申请订阅链接。</li>
+    <li><strong>安装时</strong>：提供系统版本与报错提示，确认下载页面是否为官方入口。</li>
+    <li><strong>连接异常时</strong>：说明节点名称、发生时间与网络环境，询问是否有维护。</li>
+    <li><strong>退款前</strong>：先看上表的退款记录——微风网络、Sogo云的资料写明不支持退款，多数品牌为“以客服答复为准”。</li>
+  </ol>
+
+  <h2>防骗提醒</h2>
+  <ul class="list prose">
+    <li>资料库对各品牌的统一提醒是：只通过官网注册购买，价格与优惠以结算页为准。</li>
+    <li>FLYV 的资料写明：客服不会私下索要账号凭证。</li>
+    <li>不要向任何自称客服的第三方提供账号密码或订阅链接。</li>
+  </ul>
+  <Notice />
+</Base>

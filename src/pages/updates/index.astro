@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { updates } from '../../data/content';
+---
+<Base title="更新日志 - 机场客户端网站内容与资料版本变更" description="机场客户端更新日志：记录网站栏目、品牌资料版本、文章与常见问题的新增和实质修改，便于读者了解各项内容最近一次更新的时间。" path="/updates/" crumbs={[{ name: '更新日志', href: '/updates/' }]}>
+  <h1>更新日志</h1>
+  <p class="lead">这里记录网站内容的新增与实质修改。品牌方的公告与政策变化记录在<a href="/news/">客户端资讯</a>，资料错误的更正记录在<a href="/corrections/">更正记录</a>。</p>
+  {updates.map((u) => (<><h2><time datetime={u.date}>{u.date}</time></h2><ul class="list prose">{u.items.map((i) => <li>{i}</li>)}</ul></>))}
+</Base>

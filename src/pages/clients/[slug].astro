@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import PolicyTable from '../../components/PolicyTable.astro';
+import { brands, top12 } from '../../data/brands';
+import { thirdClients } from '../../data/content';
+
+export function getStaticPaths() { return Object.keys(thirdClients).map((slug) => ({ params: { slug } })); }
+const slug = Astro.params.slug as keyof typeof thirdClients;
+const c = thirdClients[slug];
+const nextinBrands = brands.filter((b) => /Nextin/.test(b.client['支持系统'] || ''));
+---
+<Base title={c.title} description={c.desc} path={`/clients/${slug}/`} crumbs={[{ name: '客户端目录', href: '/clients/' }, { name: c.name, href: `/clients/${slug}/` }]}>
+  <h1>{c.h1}</h1>
+  <Meta scope={`核对资料库中与 ${c.name} 相关的品牌字段；${c.name} 软件自身的版本、获取方式与安全性不在核实范围内`} />
+  <div class="prose">{c.paras.map((p) => <p>{p}</p>)}</div>
+
+  {slug === 'nextin' ? (
+    <>
+      <h2>资料中通过 Nextin 使用 iOS 端的品牌</h2>
+      <div class="tw"><table>
+        <thead><tr><th>品牌</th><th>资料原文（支持系统字段）</th><th>iOS 支持状态</th></tr></thead>
+        <tbody>{nextinBrands.map((b) => <tr><th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th><td class="small">{b.client['支持系统']}</td><td class="small">{b.os.ios.status === 'supported' ? '品牌方明确支持' : '存在使用条件'}：{b.os.ios.note}</td></tr>)}</tbody>
+      </table></div>
+      <p><a href="/download/ios/">查看全部品牌的 iOS 支持情况 »</a></p>
+    </>
+  ) : (
+    <>
+      <h2>各品牌订阅链接获取条件</h2>
+      <PolicyTable list={top12} full />
+      <p><a href="/subscription/policy/">查看全部 {brands.length} 家品牌的订阅权限政策 »</a></p>
+    </>
+  )}
+
+  {slug === 'clash' && (
+    <>
+      <h2 id="variants">常见 Clash 系客户端的区别</h2>
+      <p class="prose">原版 Clash 内核与早期的图形客户端已停止维护，目前常见的“Clash 客户端”大多是社区在 Mihomo（原 Clash Meta）内核上开发的不同界面。它们读取的订阅格式基本相同，区别主要在支持的平台和界面形态。下表是这些开源项目的通用公开信息，不来自品牌资料库；本站没有逐一安装验证，支持平台与版本请以各项目的官方发布页为准。</p>
+      <div class="tw"><table>
+        <thead><tr><th>客户端</th><th>定位</th><th>常见使用平台</th><th>适合的读者</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clash（统称）</th><td class="small">一类基于规则分流的客户端的总称，也常被用来指订阅格式</td><td class="small">取决于具体客户端</td><td class="small">品牌资料写“可导入 Clash”时，通常指提供这种格式的订阅链接</td></tr>
+          <tr><th scope="row">Clash Verge Rev</th><td class="small">Clash Verge 的社区延续版本，桌面图形客户端</td><td class="small">Windows、macOS、Linux</td><td class="small">主要在电脑上使用、希望图形界面管理订阅与规则的读者</td></tr>
+          <tr><th scope="row">FlClash</th><td class="small">跨平台图形客户端，桌面与手机界面一致</td><td class="small">Android、Windows、macOS、Linux</td><td class="small">同时使用电脑和 Android 手机、希望操作方式统一的读者</td></tr>
+          <tr><th scope="row">Clash Mi</th><td class="small">以移动端为主的跨平台图形客户端</td><td class="small">移动端与桌面端，具体平台以项目页为准</td><td class="small">主要在手机或平板上使用的读者</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small muted">品牌资料库只在梯子云、灵动云的记录里出现了具体客户端名称（见上文）；其他品牌是否对某一款客户端提供支持，需要向其客服确认。iOS 用户另可参考 <a href="/clients/shadowrocket/">Shadowrocket 小火箭</a>与 <a href="/clients/nextin/">Nextin</a>。</p>
+
+      <h2 id="import-faq">Clash 订阅导入的常见问题</h2>
+      <div class="prose">
+        <details open><summary>在用户中心找不到订阅链接怎么办？</summary><p>本站收录的 {brands.length} 家品牌都不是默认发放订阅链接：有的写明链接不在用户中心直接显示、需联系客服获取，有的写明购买套餐后联系客服开通。找不到链接属于正常情况，请直接联系该品牌的官方客服，渠道见<a href="/support/">品牌客服咨询</a>。</p></details>
+        <details open><summary>导入后提示格式错误或解析失败？</summary><p>常见原因是拿到的链接不是 Clash 格式，或复制时多了空格、少了字符。可以先重新完整复制一次；仍然失败时，向客服说明你使用的客户端名称，请对方提供对应格式的订阅链接。</p></details>
+        <details open><summary>订阅更新失败或一直超时？</summary><p>先确认当前网络能正常访问订阅地址，再检查套餐是否到期、流量是否用完。订阅链接被重置后旧链接会失效，需要向客服重新获取。</p></details>
+        <details open><summary>导入成功但节点全部超时？</summary><p>客户端里显示的是延迟测试结果，全部超时可能与本地网络、套餐状态或品牌方线路维护有关。可以更新一次订阅后再测；仍不正常时联系品牌客服。本站没有实时节点数据，无法替读者判断。</p></details>
+        <details open><summary>使用第三方客户端后，品牌客服还管吗？</summary><p>资料库没有记载各品牌对第三方客户端问题的支持范围。建议在申请订阅链接时一并问清楚，这也是下方“购买前确认问题”中的一项。</p></details>
+      </div>
+    </>
+  )}
+
+  <h2>购买前建议向品牌客服确认的问题</h2>
+  <ul class="list prose">{c.ask.map((a) => <li>{a}</li>)}</ul>
+  <Notice />
+  <p>相关：{Object.entries(thirdClients).filter(([k]) => k !== slug).map(([k, v]) => <><a href={`/clients/${k}/`}>{v.name}</a>｜</>)}<a href="/subscription/">第三方导入</a>｜<a href="/support/">品牌客服咨询</a></p>
+</Base>

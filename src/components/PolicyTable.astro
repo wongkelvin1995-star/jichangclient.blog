@@ -1,0 +1,27 @@
+---
+import { subPolicy, type Brand } from '../data/brands';
+import St from './St.astro';
+interface Props { list: Brand[]; full?: boolean }
+const { list, full = false } = Astro.props;
+---
+<div class="tw"><table>
+  <caption>第三方导入支持条件（逐品牌读取资料库字段；政策可能随时变化，购买前请向品牌官方客服确认）</caption>
+  <thead><tr>
+    <th>品牌</th><th>是否支持第三方导入</th><th>是否默认提供订阅链接</th><th>是否需额外申请</th>
+    {full && <><th>套餐限制</th><th>资料提及的第三方客户端</th></>}
+    <th>订阅链接获取方式（资料原文）</th><th>最近核实</th>
+  </tr></thead>
+  <tbody>
+    {list.map((b) => { const p = subPolicy(b); return (
+      <tr>
+        <th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th>
+        <td><St kind="warn" label="支持，需联系客服" /><div class="small">{p.supports}</div></td>
+        <td class="small">{p.defaultLink}</td>
+        <td class="small">{p.needApply}</td>
+        {full && <><td class="small">{p.planLimit}</td><td class="small">{p.clients}</td></>}
+        <td class="small">{p.access}</td>
+        <td class="n small"><time datetime={p.verifiedAt}>{p.verifiedAt}</time><br />资料核对</td>
+      </tr>
+    ); })}
+  </tbody>
+</table></div>

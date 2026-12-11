@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" font-family="'Microsoft YaHei','PingFang SC',Arial,sans-serif">
+  <rect width="1200" height="240" fill="#f4f7fa"/>
+  <g fill="none" stroke="#245b88" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"><path d="M286 110h42M582 110h42M878 110h42"/></g>
+  <g fill="#245b88"><path d="M322 101l14 9-14 9zM618 101l14 9-14 9zM914 101l14 9-14 9z"/></g>
+  <g font-size="19" font-weight="700" fill="#203b57" text-anchor="middle">
+    <g transform="translate(40 40)"><rect width="246" height="140" rx="10" fill="#fff" stroke="#b9c9da" stroke-width="2"/><circle cx="34" cy="34" r="17" fill="#203b57"/><text x="34" y="41" fill="#fff" font-size="18">1</text><text x="123" y="84">购买品牌套餐</text><text x="123" y="112" font-size="13.500" font-weight="400" fill="#5a6470">先确认套餐是否有限定</text></g>
+    <g transform="translate(336 40)"><rect width="246" height="140" rx="10" fill="#fff" stroke="#b9c9da" stroke-width="2"/><circle cx="34" cy="34" r="17" fill="#203b57"/><text x="34" y="41" fill="#fff" font-size="18">2</text><text x="123" y="84">联系客服获取订阅链接</text><text x="123" y="112" font-size="13.500" font-weight="400" fill="#5a6470">链接通常不直接显示</text></g>
+    <g transform="translate(632 40)"><rect width="246" height="140" rx="10" fill="#fff" stroke="#b9c9da" stroke-width="2"/><circle cx="34" cy="34" r="17" fill="#203b57"/><text x="34" y="41" fill="#fff" font-size="18">3</text><text x="123" y="84">在第三方客户端导入</text><text x="123" y="112" font-size="13.500" font-weight="400" fill="#5a6470">Clash / Shadowrocket 等</text></g>
+    <g transform="translate(928 40)"><rect width="232" height="140" rx="10" fill="#203b57"/><circle cx="34" cy="34" r="17" fill="#fff"/><text x="34" y="41" fill="#203b57" font-size="18">4</text><text x="116" y="84" fill="#fff">选择节点并连接</text><text x="116" y="112" font-size="13.500" font-weight="400" fill="#c9d9ea">异常时联系品牌客服</text></g>
+  </g>
+  <text x="600" y="216" text-anchor="middle" font-size="13.500" fill="#5a6470">流程示意图，由本站绘制；各品牌的具体条件以其客服答复为准</text>
+</svg>

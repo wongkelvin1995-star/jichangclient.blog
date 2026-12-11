@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Aff from '../../components/Aff.astro';
+import { bySlug } from '../../data/brands';
+import { statusRecords } from '../../data/status';
+const rows = statusRecords.map((r) => ({ r, b: bySlug(r.brandId) })).sort((x, y) => x.b.order - y.b.order);
+const lat = (b: any) => { const l = b.tests.find((t: any) => t.type === '宽带节点实测图')?.lines.find((x: string) => x.startsWith('节点：')) || ''; return (l.match(/平均延迟\s*([\d.]+\s*ms)/) || [])[1] || '—'; };
+---
+<Base title="稳定机场推荐 - 以实际检测记录为依据的稳定性观察" description="稳定机场推荐专题：只收录有实际节点检测记录的机场品牌，列出检测时段、响应节点数与平均延迟，并说明单次记录不能证明长期稳定性，供关注稳定性的读者参考。" path="/stable/" crumbs={[{ name: '机场推荐', href: '/recommend/' }, { name: '稳定机场推荐', href: '/stable/' }]}>
+  <h1>稳定机场推荐</h1>
+  <p class="subtitle">有记录可查的稳定性观察，而不是稳定性保证</p>
+  <Meta scope="6 家品牌的单次节点延迟记录；未做连续多日观测，未测下载速度与丢包" />
+  <Disclosure />
+  <div class="prose">
+    <p>“稳定”是机场推荐里最常见、也最难证明的词。它至少需要连续多日、覆盖高峰时段的重复检测才能下结论。本站目前不具备这样的数据，所以本专题采用更保守的做法：<strong>只列出有实际检测记录的品牌，并把记录原样摆出来</strong>，不给出“最稳定”的结论。</p>
+    <p>下表按站长指定的展示顺序排列，不按延迟或响应数量排序——各品牌的检测时段不同（从凌晨到晚高峰），直接比较数值并不公平。</p>
+  </div>
+
+  <h2>有节点检测记录的 {rows.length} 家品牌</h2>
+  <div class="tw"><table>
+    <thead><tr><th>品牌</th><th>检测时段</th><th>已测 / 响应 / 超时</th><th>平均延迟（响应节点）</th><th>超时节点</th><th>入口</th></tr></thead>
+    <tbody>{rows.map(({ r, b }) => (
+      <tr><th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th><td class="small">{r.checkedAtNote}</td><td class="n">{r.totalMonitored} / {r.onlineCount} / {r.offlineCount}</td><td class="n">{lat(b)}</td><td class="small">{r.timeoutNodes}</td>
+        <td class="small"><a href={`/status/nodes/#${b.slug}`}>记录明细</a>　<Aff brand={b} label="查看品牌套餐" /></td></tr>
+    ))}</tbody>
+  </table></div>
+
+  <h2>这些记录能说明什么</h2>
+  <ul class="list prose">
+    <li>在记录的那个时段，被测试的节点中有多少返回了延迟读数。</li>
+    <li>灵动云的记录取自晚间 20:00–21:00，属于通常较拥堵的时段；其余记录分布在凌晨、早间、午间与下午。</li>
+    <li>存在超时节点的记录（飞猫云、FLYV、隐形人、梯子云）列出了具体节点名称，可在购买后自行对照。</li>
+  </ul>
+  <h2>这些记录不能说明什么</h2>
+  <ul class="list prose">
+    <li><strong>不能说明当前状态</strong>：全部检测记录已超过有效期，只作为历史记录展示。</li>
+    <li><strong>不能说明下载速度</strong>：延迟是响应时间，与带宽无关。</li>
+    <li><strong>不能说明长期在线率</strong>：每个品牌只有一次检测。</li>
+    <li><strong>不能用于品牌间排名</strong>：检测时段、套餐与节点范围都不一致（飞猫云只测了 19 个节点）。</li>
+    <li><strong>没有记录的品牌不等于不稳定</strong>：只是本站没有数据。</li>
+  </ul>
+
+  <h2>更稳妥的做法</h2>
+  <p class="prose">资料库在多家品牌的购买流程中给出了同一条建议：首次购买先选月付或最小的套餐，在晚高峰（20:00–23:00）多用几天，确认满意后再考虑长周期。这比任何第三方记录都更贴近读者自己的网络环境。同时别忘了在购买前确认<a href="/subscription/">第三方导入条件</a>与<a href="/support/">退款政策</a>。</p>
+  <p>相关：<a href="/recommend/">机场推荐</a>｜<a href="/speedtest/">节点测速</a>｜<a href="/status/">服务器状态</a>｜<a href="/articles/speedtest-image-not-permanent-status/">测速图为什么不能代表永久在线状态？</a></p>
+</Base>

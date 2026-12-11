@@ -1,0 +1,196 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Logo from '../../components/Logo.astro';
+import Aff from '../../components/Aff.astro';
+import St from '../../components/St.astro';
+import Meta from '../../components/Meta.astro';
+import { brands, osList, osStatusMeta, yuan, perMonth, subPolicy, clientEntry, speedImageOf, fullName, logoOf, type Brand } from '../../data/brands';
+import { nodeStatusOf, siteReachability, clientService } from '../../data/status';
+import { site } from '../../data/site';
+
+export function getStaticPaths() { return brands.map((b) => ({ params: { slug: b.slug }, props: { b } })); }
+const { b } = Astro.props as { b: Brand };
+const c = clientEntry(b), p = subPolicy(b), v = nodeStatusOf(b.slug), img = speedImageOf(b.slug), r = v.record;
+const cycles = ['月付', '季付', '半年付', '年付', '两年付', '三年付'].filter((k) => b.plans.some((x) => x.prices[k] != null));
+const priced = b.plans.filter((x) => Object.keys(x.prices).length);
+const unpriced = b.plans.filter((x) => !Object.keys(x.prices).length);
+const title = `${fullName(b)}客户端 - 支持系统、下载来源、套餐价格与第三方导入条件`;
+const desc = `${b.display}品牌资料：${b.positioning}。整理其官方客户端支持系统、官网下载来源、套餐价格、订阅链接申请条件、客服渠道及节点检测记录，资料版本 ${b.libraryDate}。`.slice(0, 150);
+const prev = brands[b.order - 2], next = brands[b.order];
+const logo = logoOf(b);
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: `${site.url}/brands/${b.slug}/`, inLanguage: 'zh-CN',
+  dateModified: site.contentDate, about: { '@type': 'Brand', name: b.display, ...(b.nameEn ? { alternateName: b.nameEn } : {}), ...(logo ? { logo: site.url + logo.file } : {}) },
+  publisher: { '@type': 'Organization', name: site.maintainer, url: site.url + '/' },
+}];
+---
+<Base title={title} description={desc} path={`/brands/${b.slug}/`} crumbs={[{ name: '品牌目录', href: '/brands/' }, { name: b.display, href: `/brands/${b.slug}/` }]} schema={schema}>
+  <div class="brandhead">
+    <Logo brand={b} size={88} eager />
+    <div>
+      <h1>{fullName(b)}客户端与品牌资料</h1>
+      <p class="subtitle">{b.positioning}</p>
+    </div>
+  </div>
+  <Meta scope={`仅核对资料库中${b.display}一节的字段；未进行实机安装、未向品牌客服逐项求证、未做持续监测`} />
+  <Disclosure />
+  <p class="acts">
+    <a class="btn-line" href="#client">查看客户端下载</a>
+    <Aff brand={b} label="品牌注册入口" solid />
+    <a class="btn-line" href="#policy">第三方导入条件</a>
+    <a class="btn-line" href="#status">服务状态</a>
+  </p>
+  <p class="small muted">展示顺序：第 {b.order} 位{b.order <= 12 ? '（站长指定的推荐展示顺序，非统一性能测试排名）' : '（资料库收录顺序）'}。</p>
+
+  <h2 id="intro">品牌介绍与核心定位</h2>
+  <p class="prose">{b.intro || '暂无资料'}</p>
+  {['线路与节点', '套餐与计费', '产品体验', '服务与支持', '适用场景'].filter((k) => b.overview[k]).map((k) => <p class="prose"><strong>{k}：</strong>{b.overview[k]}</p>)}
+  {b.verifyNote && <p class="small muted">资料库对本品牌的标注：{b.verifyNote}。这是资料库提供方的核实说明，本站的核实级别仍为“资料核对”，未独立复核。</p>}
+  <div class="tw"><table class="kv"><tbody>
+    <tr><th>中文名称</th><td>{b.nameZh}{b.display !== b.nameZh && `（本站展示名：${b.display}）`}</td></tr>
+    <tr><th>英文名称</th><td>{b.nameEn || '资料未记载'}</td></tr>
+    {b.basic['别名'] && b.basic['别名'] !== b.display && <tr><th>别名</th><td>{b.basic['别名']}</td></tr>}
+    {b.basic['官网'] && <tr><th>资料记载的官网</th><td>{b.basic['官网'].replace(/^https?:\/\//, '')}<div class="small muted">资料库原文记载，本站未验证其当前可达性；请自行核对域名。</div></td></tr>}
+    <tr><th>成立时间</th><td>{b.founded || '资料未记载'}</td></tr>
+    <tr><th>核心定位</th><td>{b.positioning || '暂无资料'}</td></tr>
+    <tr><th>节点地区</th><td>{b.network['节点地区'] || '暂无资料'}</td></tr>
+    <tr><th>各地区节点数</th><td>{b.network['各地区节点数'] || Object.entries(b.network).find(([k]) => k.startsWith('各地区节点数'))?.[1] || b.network['各地区线路类型'] || '资料未记载'}</td></tr>
+    <tr><th>网络线路</th><td>{b.network['线路类型'] || b.network['线路类型（按套餐档位）'] || b.network['各地区线路类型'] || '暂无资料'}</td></tr>
+    <tr><th>协议</th><td>{b.network['协议'] || '资料未记载'}</td></tr>
+    <tr><th>倍率</th><td>{b.network['倍率'] || '资料未记载'}</td></tr>
+    {['线路特点', '轻量B版节点'].filter((k) => b.network[k]).map((k) => <tr><th>{k}</th><td>{b.network[k]}</td></tr>)}
+    {['最大优势', '适合人群'].filter((k) => b.basic[k] && b.basic[k].length > 6 && !/哪些用户/.test(b.basic[k])).map((k) => <tr><th>{k}（品牌方资料）</th><td>{b.basic[k]}</td></tr>)}
+    {b.network['历史记录'] && <tr><th>节点数历史记录</th><td>{b.network['历史记录']}</td></tr>}
+    {b.networkExtra.map((x) => <tr><th>补充</th><td>{x}</td></tr>)}
+  </tbody></table></div>
+  <p class="small muted">节点数量、线路类型均为资料库记载，属于“资料核对”级别，本站未独立清点或验证。</p>
+
+  <h2 id="client">{b.display}专属客户端与官方下载来源</h2>
+  <div class="tw"><table class="kv"><tbody>
+    <tr><th>客户端名称</th><td>{c.name}<div class="small muted">{c.nameNote}</div></td></tr>
+    <tr><th>使用方式</th><td>{c.usage}</td></tr>
+    <tr><th>官方下载入口</th><td><strong>{c.channel}</strong><div class="small">即品牌官网的用户中心。本站未收录独立的安装包直链，也不托管任何安装包。</div></td></tr>
+    <tr><th>是否需要登录</th><td>{c.needLogin}</td></tr>
+    <tr><th>发布主体</th><td>{b.display}品牌方（资料记载“由官方统一发布和更新”）</td></tr>
+    <tr><th>客户端版本</th><td>{c.version}（资料库未记载版本号）</td></tr>
+    <tr><th>软件维护状态</th><td>{b.client['说明'] ? '资料记载由官方统一发布和更新；具体版本与最近更新日期资料未记载' : '资料未记载'}</td></tr>
+    <tr><th>客户端图标 / 界面截图</th><td>暂无原始素材。本页使用的是品牌 LOGO，不是客户端图标。</td></tr>
+    <tr><th>安全检测</th><td>本站未对该客户端进行安全检测，不对软件安全性作出保证</td></tr>
+    <tr><th>设备数</th><td>{b.client['设备数'] || '暂无资料'}</td></tr>
+    {b.client['说明'] && <tr><th>资料说明</th><td>{b.client['说明']}</td></tr>}
+    {Object.entries(b.client).filter(([k]) => !['设备数', '支持系统', '使用方式', '可导入 Clash', '第三方客户端', '订阅链接获取', '提醒', '说明', '下载渠道'].includes(k)).map(([k, val]) => <tr><th>{k}</th><td>{val}</td></tr>)}
+    <tr><th>最近核实</th><td><time datetime={b.libraryDate}>{b.libraryDate}</time>（资料核对）</td></tr>
+  </tbody></table></div>
+  <div class="box">
+    <p><strong>两个入口的区别：</strong>“官方下载入口”指登录{b.display}官网用户中心后获取客户端；“品牌注册入口”是本站的推广链接，用于打开品牌官网注册页，它不是软件直接下载链接。</p>
+    <p class="acts"><Aff brand={b} label="查看品牌套餐" /><a class="btn-line" href="/download/">了解官方下载来源的核实方法</a></p>
+  </div>
+
+  <h3>支持设备</h3>
+  <div class="tw"><table>
+    <thead><tr><th>系统</th><th>支持状态</th><th>说明</th></tr></thead>
+    <tbody>
+      {osList.map((o) => { const s = b.os[o.key]; const m = osStatusMeta[s.status]; return <tr><th scope="row"><a href={`/download/${o.key}/`}>{o.name}</a></th><td><St kind={m.kind} label={m.label} /></td><td class="small">{s.note || (s.status === 'supported' ? '品牌资料的“支持系统”字段列出' : '')}</td></tr>; })}
+    </tbody>
+  </table></div>
+  <p class="small muted">{b.osFieldMissing ? `资料库中${b.display}一节没有“支持系统”字段，因此五个系统均标为“待核实”；这不代表不支持，请以品牌官网或客服答复为准。` : `资料原文：${b.client['支持系统']}。`}{b.otherDevices && `其他设备：${b.otherDevices}。`}本站尚未在任何设备上实际安装验证。</p>
+
+  <h2 id="plans">套餐价格</h2>
+  {priced.length > 0 ? (
+    <div class="tw"><table>
+      <thead><tr><th>类别</th><th>套餐</th><th>流量</th>{cycles.map((k) => <th>{k}</th>)}<th>年付折月价</th></tr></thead>
+      <tbody>
+        {priced.map((x) => <tr><td class="small">{x.group}</td><th scope="row">{x.name}</th><td class="n">{x.traffic || '—'}</td>{cycles.map((k) => <td class="n">{x.prices[k] != null ? yuan(x.prices[k]) : '—'}</td>)}<td class="n">{x.prices['年付'] != null ? perMonth(x.prices['年付']) : '—'}</td></tr>)}
+      </tbody>
+    </table></div>
+  ) : <p>暂无资料</p>}
+  {unpriced.length > 0 && <><h3>一次性流量包及其他</h3><ul class="list">{unpriced.map((x) => <li>{x.group.replace(/（.*$/, '')}｜{x.raw}</li>)}</ul></>}
+  {b.planNotes.length > 0 && <p class="small">周期折扣说明：{b.planNotes.join('；')}</p>}
+  {b.trafficRules.length > 0 && <><h3>流量规则</h3><ul class="list">{b.trafficRules.map((x) => <li>{x}</li>)}</ul></>}
+  {b.coupon['优惠码'] && (
+    <div class="box"><p><strong>优惠码：</strong><code>{b.coupon['优惠码']}</code>{b.coupon['折扣'] ? `（${b.coupon['折扣']}）` : '（折扣幅度资料未记载，以结算页为准）'}{b.coupon['适用套餐'] && `｜适用：${b.coupon['适用套餐']}`}{b.coupon['不适用'] && `｜不适用：${b.coupon['不适用']}`}{b.coupon['使用限制'] && `｜限制：${b.coupon['使用限制']}`}</p>
+    <p class="small muted">优惠码由站长提供，属于推广合作内容；是否生效及实付金额以品牌结算页显示为准。</p></div>
+  )}
+  <p class="small muted">价格来自 {b.libraryDate} 版资料库，可能已调整。年付折月价＝年付总价÷12。更多品牌对比见<a href="/pricing/">套餐价格</a>。</p>
+
+  <h2 id="policy">第三方导入权限</h2>
+  <div class="tw"><table class="kv"><tbody>
+    <tr><th>是否支持第三方导入</th><td><St kind="warn" label="支持，需联系客服" /> {p.supports}</td></tr>
+    <tr><th>是否默认提供订阅链接</th><td>{p.defaultLink}</td></tr>
+    <tr><th>是否需要额外申请</th><td>{p.needApply}</td></tr>
+    <tr><th>最低 / 指定套餐限制</th><td>{p.planLimit}</td></tr>
+    <tr><th>是否需要联系客服</th><td>{p.needSupport}</td></tr>
+    <tr><th>资料提及的第三方客户端</th><td>{p.clients}</td></tr>
+    <tr><th>订阅链接获取方式</th><td>{p.access}</td></tr>
+    {b.client['第三方客户端'] && <tr><th>资料原文（第三方客户端）</th><td>{b.client['第三方客户端']}</td></tr>}
+    {b.client['提醒'] && <tr><th>品牌提醒</th><td>{b.client['提醒']}</td></tr>}
+    <tr><th>政策资料来源</th><td>{p.source}</td></tr>
+    <tr><th>最近核实日期</th><td><time datetime={p.verifiedAt}>{p.verifiedAt}</time></td></tr>
+  </tbody></table></div>
+  <Notice />
+
+  <h2 id="support">客服咨询方式</h2>
+  <div class="tw"><table class="kv"><tbody>
+    {['客服渠道', '客服时间', '退款', '试用', '付款方式', '付款提示', '防骗提醒'].filter((k) => k !== '付款提示' || b.support[k]).map((k) => <tr><th>{k}</th><td>{b.support[k] || '资料未记载，请向品牌客服确认'}</td></tr>)}
+    {b.supportExtra.map((x) => <tr><th>补充</th><td>{x}</td></tr>)}
+  </tbody></table></div>
+  <p class="small muted">本站不是{b.display}的官方客服，也不代为处理售后。客服入口位于品牌官网或客户端内，资料库未提供独立的客服链接或账号。更多见<a href="/support/">品牌客服咨询</a>。</p>
+
+  {(b.media['流媒体'] || b.media['AI 工具'] || b.mediaExtra.length > 0) && (
+    <>
+      <h2 id="media">流媒体与 AI 工具（品牌方资料）</h2>
+      <div class="tw"><table class="kv"><tbody>
+        {Object.entries(b.media).filter(([k]) => k !== '说明').map(([k, val]) => <tr><th>{k}</th><td>{val}</td></tr>)}
+        {b.mediaExtra.map((x) => <tr><th>补充</th><td>{x}</td></tr>)}
+      </tbody></table></div>
+      <p class="small muted">以上为资料库记载：未标注“实测 / 检测”的条目属于品牌方资料，本站未验证；标注“站长实测”“品牌方检测”的条目是带日期的单次记录。{b.media['说明'] || '流媒体与 AI 工具的可用性不作持续保证，以实测为准'}。</p>
+    </>
+  )}
+
+  {b.steps.length > 0 && (
+    <>
+      <h2 id="steps">购买流程（资料库记载）</h2>
+      <ol class="list prose">{b.steps.map((x) => <li>{x}</li>)}</ol>
+      <p class="small muted">流程中的“官网”指品牌官网；本站的“品牌注册入口”为推广链接。优惠码是否生效以结算页为准。</p>
+    </>
+  )}
+
+  <h2 id="status">服务状态</h2>
+  <div class="tw"><table>
+    <thead><tr><th>项目</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">品牌官网可达性</th><td><St kind={siteReachability(b.slug).kind} label={siteReachability(b.slug).label} /></td><td class="small">{siteReachability(b.slug).detail}</td></tr>
+      <tr><th scope="row">客户端服务状态</th><td><St kind={clientService(b.slug).kind} label={clientService(b.slug).label} /></td><td class="small">{clientService(b.slug).detail}</td></tr>
+      <tr><th scope="row">节点在线状态</th><td><St kind={v.kind} label={v.label} /></td><td class="small">{v.detail}{r && <><br />监测范围：{r.coverageNote}。超时节点：{r.timeoutNodes}。</>}</td></tr>
+      <tr><th scope="row">品牌维护公告</th><td><St kind="unknown" label="待核实" /></td><td class="small">本站未收录该品牌单独发布的维护公告</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">三项状态独立判断。状态规则见<a href="/status/">服务器状态中心</a>。</p>
+
+  <h2 id="tests">测速与检测记录</h2>
+  {img && (
+    <figure>
+      <a href={img.file}><img src={img.file} width={img.width} height={img.height} loading="lazy" decoding="async" alt={`${b.display}客户端节点延迟整理图：${r ? `${r.checkedAtNote}，已测 ${r.totalMonitored} 个节点，响应 ${r.onlineCount} 个，超时 ${r.offlineCount} 个` : '历史记录'}`} /></a>
+      <figcaption>{b.display}节点延迟整理图（点击查看大图）。来源：站长提供，依据客户端节点延迟测试数据整理而成，不是原始客户端截图；图中数值为节点延迟（ms），不等于下载速度，也不代表长期在线率。{r && `检测时间：${r.checkedAtNote}。`}</figcaption>
+    </figure>
+  )}
+  {b.tests.length > 0 ? b.tests.map((t) => (
+    <details open={t.type === '宽带节点实测图'}>
+      <summary>{t.type}｜{t.when || '日期资料未注明'}</summary>
+      <div><ul class="list">{t.lines.filter((l) => !/^(推荐主力时段|适合人群|使用建议)/.test(l.trim())).map((l) => <li>{l.trim()}</li>)}</ul>
+      <p class="small muted">记录类型说明：“站长实测”“宽带节点实测图”为站长提供的单次测试；“品牌方提供”的数据由品牌方给出，本站未复测。未注明客户端名称的记录，不能认定使用了品牌专属客户端。</p></div>
+    </details>
+  )) : <p>资料库中{b.display}的“节点测速与实测”一节标注为待补充 / 待观察实测中，暂无可展示的测速或检测记录。</p>}
+  <p class="small muted">所有记录均为历史数据，不能描述为当前实时状态，也不能以单次测速证明长期稳定性。汇总见<a href="/speedtest/">节点测速</a>。</p>
+
+  <h2 id="source">资料来源</h2>
+  <ul class="list">
+    <li>机场资料库（34 家，{b.libraryDate} 版，站长提供），“{b.heading}”一节（原文件第 {b.sourceLine} 行起）。</li>
+    <li>{logo ? '品牌 LOGO：站长提供的品牌图标素材。' : '品牌 LOGO：暂无素材，页面以品牌名称文字代替，不使用自行生成的图标。'}</li>
+    <li>核实状态分级与全部字段的核实情况见<a href="/verification/">资料核实中心</a>；如发现资料有误，请参见<a href="/corrections/">更正记录</a>。</li>
+  </ul>
+  <p>相关专题：<a href="/recommend/">机场推荐</a>｜<a href="/official-clients/">品牌专属客户端</a>｜<a href="/subscription/policy/">订阅权限政策</a>｜<a href="/compatibility/">客户端兼容性</a></p>
+  <p class="small">{prev && <a href={`/brands/${prev.slug}/`}>« 上一品牌：{prev.display}</a>}　{next && <a href={`/brands/${next.slug}/`}>下一品牌：{next.display} »</a>}</p>
+</Base>

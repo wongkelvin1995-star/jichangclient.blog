@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import { brands, top12, others } from '../../data/brands';
+---
+<Base title="机场套餐价格 - 月付、年付折月价与客户端权限对比" description="机场套餐价格对比：列出 34 家机场品牌的最低月付与年付套餐、流量、年付折合月价，以及专属客户端支持情况和第三方导入是否需要额外申请，价格以品牌结算页为准。" path="/pricing/" crumbs={[{ name: '套餐价格', href: '/pricing/' }]}>
+  <h1>机场套餐价格与客户端权限对比</h1>
+  <p class="lead">价格只是套餐的一半，另一半是它附带的客户端权限。本页把两者放在同一张表里：左侧是计费周期明确的最低月付、年付套餐，右侧是专属客户端的使用方式与第三方导入是否需要额外申请。</p>
+  <Meta scope="核对资料库“套餐与价格”一节中计费周期明确的周期套餐与年付小包；未核对各品牌当前结算页" />
+  <Disclosure />
+
+  <h2>前 12 家品牌</h2>
+  <PriceTable list={top12} full />
+  <h2>资料库收录的其他品牌</h2>
+  <PriceTable list={others} full />
+
+  <h2>对比口径</h2>
+  <ul class="list prose">
+    <li><strong>年付折月价＝年付总价÷12</strong>，仅用于横向比较，不是品牌的实际月付价格。</li>
+    <li>只比较计费周期与流量权益明确的套餐；定制专线、限时活动套餐和一次性流量包不参与“最低价”计算，但可在各品牌详情页查看完整列表。</li>
+    <li>最低年付套餐多为每月流量较小的“年付小包”，与月付套餐的流量不同，不能只看折月价。</li>
+    <li>优惠码未计入表内价格；各品牌的优惠码与适用范围见品牌详情页。</li>
+    <li>全部品牌详情页的套餐表共收录 {brands.reduce((n, b) => n + b.plans.length, 0)} 个套餐条目。</li>
+  </ul>
+
+  <h2>价格与客户端权限的关系</h2>
+  <p class="prose">资料库没有任何一家品牌写明“某档套餐默认附带订阅链接”：所有品牌都需要联系客服获取或开通。关于档位，灵动云的资料写明“所有套餐都可联系客服获取对应的订阅链接”，其余品牌的资料没有列出档位限制。资料未列出限制不等于没有限制，如果第三方客户端是刚需，请把“这档套餐能否申请订阅链接”作为下单前的必问问题。</p>
+  <Notice />
+</Base>

@@ -1,0 +1,6 @@
+---
+import type { Brand } from '../data/brands';
+interface Props { brand: Brand; label?: string; solid?: boolean }
+const { brand, label = '品牌注册入口', solid = false } = Astro.props;
+---
+<a class={solid ? 'btn-solid' : 'btn-line'} href={brand.affUrl} rel="sponsored nofollow noopener" target="_blank" data-aff={brand.slug}>{label}</a><span class="ad" title="推广链接，本站可能获得佣金">推广</span>

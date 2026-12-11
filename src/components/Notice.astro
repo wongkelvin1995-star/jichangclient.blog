@@ -1,0 +1,9 @@
+---
+import { thirdPartyNotice } from '../data/site';
+const { compact = false } = Astro.props;
+---
+<aside class="notice" aria-label="第三方导入购买前提示">
+  <strong class="t">购买前请先联系品牌官方客服确认第三方导入条件</strong>
+  {thirdPartyNotice.map((p) => <p>{p}</p>)}
+  {!compact && <p class="small">各品牌的具体记录见<a href="/subscription/policy/">订阅权限政策</a>，客服渠道见<a href="/support/">品牌客服咨询</a>。</p>}
+</aside>

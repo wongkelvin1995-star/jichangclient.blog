@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+interface Props { published?: string; updated?: string; verified?: string; sources?: string[]; scope?: string }
+const { published = site.publishDate, updated = site.contentDate, verified = site.libraryDate, sources = [`机场资料库（34 家，${site.libraryDate} 版，站长提供）`], scope } = Astro.props;
+---
+<div class="meta"><dl>
+  <dt>维护</dt><dd>{site.maintainer}（不设个人作者）</dd>
+  <dt>发布日期</dt><dd><time datetime={published}>{published}</time></dd>
+  <dt>最近内容更新</dt><dd><time datetime={updated}>{updated}</time></dd>
+  <dt>最近资料核实</dt><dd><time datetime={verified}>{verified}</time>（以资料库版本日期为准）</dd>
+  <dt>信息来源</dt><dd>{sources.join('；')}　<a href="/sources/">查看资料来源说明</a></dd>
+  {scope && <><dt>核实范围</dt><dd>{scope}</dd></>}
+</dl></div>

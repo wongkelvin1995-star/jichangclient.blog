@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import { site } from '../../data/site';
+import { articleGroups, ymd } from '../../data/content';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
+}
+const { a, all } = Astro.props;
+const { Content } = await render(a);
+const d = a.data;
+const related = all.filter((x) => x.id !== a.id && x.data.group === d.group).slice(0, 4);
+const more = all.filter((x) => x.id !== a.id && x.data.group !== d.group).slice(0, 3);
+const url = `${site.url}/articles/${a.id}/`;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'zh-CN',
+  datePublished: ymd(d.pubDate), dateModified: ymd(d.updatedDate), mainEntityOfPage: url, articleSection: articleGroups[d.group],
+  author: { '@type': 'Organization', name: site.maintainer, url: site.url + '/about/' },
+  publisher: { '@type': 'Organization', name: site.maintainer, url: site.url + '/' },
+}];
+---
+<Base title={`${d.title} - 机场客户端`} description={d.description} path={`/articles/${a.id}/`} ogType="article" schema={schema}
+  crumbs={[{ name: '原创文章', href: '/articles/' }, { name: d.title, href: `/articles/${a.id}/` }]}>
+  <article>
+    <h1 style="font-size:32px">{d.title}</h1>
+    <p class="small muted">分类：<a href={`/articles/#g-${d.group}`}>{articleGroups[d.group]}</a></p>
+    <Meta published={ymd(d.pubDate)} updated={ymd(d.updatedDate)} verified={ymd(d.verifiedDate)} sources={d.sources} scope={d.scope} />
+    <div class="prose article-body"><Content /></div>
+  </article>
+  {d.group === 'C' && <Notice />}
+  <h2>相关文章</h2>
+  <ul class="list">{[...related, ...more].map((x) => <li><a href={`/articles/${x.id}/`}>{x.data.title}</a></li>)}</ul>
+  <p>专题入口：<a href="/recommend/">机场推荐</a>｜<a href="/official-clients/">品牌专属客户端</a>｜<a href="/subscription/">第三方导入</a>｜<a href="/status/">服务器状态</a></p>
+</Base>
+<style is:global>
+.article-body h2 { font-size: 23px; }
+.article-body table { margin: 12px 0; display: block; overflow-x: auto; }
+</style>

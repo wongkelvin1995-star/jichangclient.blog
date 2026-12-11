@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { site, mainNav, topNav, footerNav } from '../data/site';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string; description: string; path: string; crumbs?: Crumb[]; schema?: object[]; noindex?: boolean;
+  ogType?: string; ogImage?: string;
+}
+const { title, description, path, crumbs = [], schema = [], noindex = false, ogType = 'website', ogImage = '/images/site/og-default.png' } = Astro.props;
+const canonical = site.url + path;
+const allCrumbs = path === '/' ? [] : [{ name: '首页', href: '/' }, ...crumbs];
+const ld: object[] = [...schema];
+if (allCrumbs.length) {
+  ld.push({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: allCrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: site.url + c.href })),
+  });
+}
+const top = '/' + (path.split('/')[1] || '');
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={site.url + ogImage} />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap.xml" />
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="topbar"><div class="wrap">
+  <span class="tag">品牌专属客户端导航 · 第三方导入政策 · 服务器状态核查</span>
+  <nav aria-label="辅助导航"><ul>{topNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+</div></div>
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="/">{site.name}<small>品牌资料与客户端导航中心</small></a>
+  <form class="search" action="/search/" method="get" role="search">
+    <input type="search" name="q" placeholder="搜索品牌、客户端、系统，例如：灵动云 iOS" aria-label="站内搜索" required />
+    <button type="submit">搜索</button>
+  </form>
+</div></header>
+<nav class="mainnav" aria-label="主导航"><div class="wrap"><ul>
+  {mainNav.map((n) => <li><a href={n.href} aria-current={(n.href === '/' ? path === '/' : top + '/' === n.href || path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a></li>)}
+</ul></div></nav>
+<div class="wrap">
+<main id="main" class="page">
+  {allCrumbs.length > 0 && (
+    <nav class="crumbs" aria-label="面包屑导航"><ol>
+      {allCrumbs.map((c, i) => <li>{i < allCrumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+    </ol></nav>
+  )}
+  <slot />
+</main>
+<footer class="site">
+  <div class="fcols">
+    {footerNav.map((g) => (
+      <section><h2>{g.title}</h2><ul>{g.links.map(([h, l]) => <li><a href={h}>{l}</a></li>)}</ul></section>
+    ))}
+  </div>
+  <div class="base">
+    <p><strong>{site.footer}</strong></p>
+    <p>本站由{site.maintainer}统一维护，不设个人作者。本站含商业推广链接，可能因读者通过链接注册或购买而获得佣金，详见<a href="/affiliate-disclosure/">商业合作披露</a>。本站不是任何机场品牌的官方网站或官方客服，也不是独立认证机构。</p>
+    <p>品牌资料、客户端信息与状态记录仅作选购参考，实际服务条件以各品牌官方最新说明为准；请遵守所在地法律法规，合规使用网络服务。</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Notice from '../components/Notice.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Logo from '../components/Logo.astro';
+import Aff from '../components/Aff.astro';
+import St from '../components/St.astro';
+import OsMatrix from '../components/OsMatrix.astro';
+import PolicyTable from '../components/PolicyTable.astro';
+import NodeTable from '../components/NodeTable.astro';
+import PriceTable from '../components/PriceTable.astro';
+import ClientCards from '../components/ClientCards.astro';
+import OsCenter from '../components/OsCenter.astro';
+import { site } from '../data/site';
+import { brands, top12, others, osList, yuan, subPolicy, speedImageOf, cardStats } from '../data/brands';
+import { nodeStatusOf, statusRecords, statusStats, reachCheckedAt } from '../data/status';
+import { faqs } from '../data/faqs';
+import { news, updates, articleGroups, ymd } from '../data/content';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const homeFaqs = faqs.filter((f) => f.home);
+const st = statusStats();
+const osCount = (k: string) => brands.filter((b) => (b.os as any)[k].status !== 'unlisted').length;
+const withSpeedImg = brands.filter((b) => speedImageOf(b.slug));
+const testCount = brands.reduce((n, b) => n + b.tests.filter((t) => !/待补充/.test(t.lines.join(''))).length, 0);
+const L = (slug: string) => { const b = brands.find((x) => x.slug === slug)!; return `<a href="/brands/${slug}/">${b.display}</a>`; };
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': site.url + '/#webpage', url: site.url + '/', name: site.title, description: site.description, inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url + '/' }, dateModified: site.contentDate,
+    publisher: { '@type': 'Organization', name: site.maintainer, url: site.url + '/' } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', inLanguage: 'zh-CN', description: site.description,
+    potentialAction: { '@type': 'SearchAction', target: `${site.url}/search/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: '机场品牌专属客户端目录（站长指定展示顺序）', numberOfItems: top12.length,
+    itemListElement: top12.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.display, url: `${site.url}/brands/${b.slug}/` })) },
+];
+---
+<Base title={site.title} description={site.description} path="/" schema={schema}>
+  <h1>{site.homeH1}</h1>
+
+  <h2 id="intro">{site.homeH2}</h2>
+  <div class="lead">
+    <p>机场客户端是一个专注于<a href="/recommend/">机场推荐</a>、网络客户端使用体验、软件兼容性及网络服务研究的中文资讯平台，通过整理不同机场的服务资料、客户端功能、<a href="/pricing/">套餐条件</a>、节点线路及网络运行记录，为读者提供具有参考价值的机场选购与客户端使用指南。</p>
+    <p>不同机场在客户端设计、网络线路、连接方式、<a href="/compatibility/">设备兼容性</a>及服务稳定性方面存在一定差异。选择适合长期使用的机场，不仅需要关注套餐价格与节点数量，也需要综合了解客户端操作体验、网络延迟、连接成功率、服务运行情况以及售后支持等因素。</p>
+    <p>本站从第三方编辑视角出发，围绕机场推荐、<a href="/official-clients/">品牌专属客户端</a>、<a href="/stable/">网络稳定性</a>、软件安装及设备兼容性等主题展开内容分享，结合可获得的品牌资料、测速记录及服务信息，分析不同机场的核心定位、使用特点、适用场景与实际限制，帮助读者建立更加全面的网络服务认知。</p>
+    <p>在客户端使用方面，本站将持续整理 Windows、macOS、Android、iOS 及 Linux 等<a href="/download/">不同操作系统的客户端资料</a>，并介绍品牌专属客户端与 Clash、Shadowrocket 小火箭、Nextin 等<a href="/clients/">第三方客户端</a>之间的使用差异。由于不同机场的订阅政策及软件支持条件可能发生变化，如有<a href="/subscription/">第三方导入</a>需求，建议在购买前向对应品牌客服确认订阅链接及套餐适用条件。</p>
+    <p>机场客户端不仅关注机场推荐与软件使用，也重视网络服务的长期运行表现。本站将根据实际取得的资料，持续更新客户端信息、<a href="/speedtest/">节点测速记录</a>、<a href="/status/">服务器状态</a>及服务政策，并注明资料来源、核查时间与适用条件，为读者提供可查阅、可比较及具有长期参考价值的网络客户端资讯。</p>
+    <p class="small muted">资料类型说明：本站页面中的套餐价格、节点数量、线路与客户端支持系统属于“品牌方资料”（由资料库转录，本站未逐项验证）；节点延迟与测速条目属于带日期的“检测记录”；定位归纳与适用场景属于“编辑分析”。三者在各页面分别标注，使用中的常见疑问可查阅<a href="/faq/">客户端常见问题</a>。</p>
+    <p class="small muted">当前进度说明：本站资料依据站长提供的 {site.libraryDate} 版品牌资料库整理。客户端的具体软件名称、版本号、APP 图标与界面截图尚未取得原始素材；服务器状态仅有 {statusRecords.length} 家品牌的单次历史延迟记录，尚未接入实时监测数据源；本站也尚未进行实机安装测试。上述内容均标记为“待核实”，不以推测填充。</p>
+  </div>
+  <Disclosure />
+
+  <OsCenter />
+
+  <h2 id="top12">前 12 家机场品牌与专属客户端</h2>
+  <p>以下为站长指定的推荐展示顺序，不代表经过统一性能测试的客观排名。每个入口都区分“查看客户端下载”（指向本站整理的官方下载来源说明）与“品牌注册入口”（推广链接）。</p>
+  <ul class="grid">
+    {top12.map((b) => { const v = nodeStatusOf(b.slug); return (
+      <li class="card">
+        <Logo brand={b} size={64} />
+        <div class="b">
+          <a class="name" href={`/brands/${b.slug}/`}><span class="rank">{b.order}.</span> {b.display}</a>
+          <p>{b.positioning}</p>
+          <dl class="facts">
+            <dt>最低月付</dt><dd>{b.minMonthly ? `${yuan(b.minMonthly.prices['月付'])}（${b.minMonthly.traffic}）` : '暂无资料'}</dd>
+            {cardStats(b).map((s) => <><dt>{s.k}</dt><dd>{s.href ? <a href={s.href}>{s.v}</a> : s.v}</dd></>)}
+            <dt>节点状态</dt><dd><St kind={v.kind} label={v.label} /></dd>
+          </dl>
+          <div class="acts"><a class="btn-line" href={`/brands/${b.slug}/#client`}>查看客户端下载</a><Aff brand={b} /></div>
+        </div>
+      </li>
+    ); })}
+  </ul>
+
+  <h2 id="compare">机场推荐核心对比表</h2>
+  <div class="tw"><table>
+    <thead><tr><th>顺序</th><th>品牌</th><th>核心定位</th><th>线路类型</th><th>节点数（资料）</th><th>最低月付</th><th>客户端使用方式</th><th>第三方导入</th></tr></thead>
+    <tbody>
+      {top12.map((b) => (
+        <tr><td class="n">{b.order}</td><th scope="row"><a href={`/brands/${b.slug}/`}>{b.display}</a></th><td class="small">{b.positioning}</td>
+          <td class="small">{b.network['线路类型'] || b.network['各地区线路类型'] || b.network['线路类型（按套餐档位）'] || '暂无资料'}</td><td class="n">{b.nodeTotal || '暂无资料'}</td>
+          <td class="n">{yuan(b.minMonthly?.prices['月付'])}</td><td class="small">{b.client['使用方式']}</td>
+          <td class="small">{subPolicy(b).kind === 'A' ? '需联系客服获取订阅链接' : '购买后联系客服开通'}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p>更完整的品牌定位与适用需求分析见<a href="/recommend/">机场推荐专题</a>；关注稳定性记录的读者可查看<a href="/stable/">稳定机场推荐</a>。</p>
+
+  <h2 id="stats">品牌客户端资料统计</h2>
+  <ul class="stats">
+    <li><b>{brands.length}</b>已读取资料的机场品牌</li>
+    <li><b>{brands.filter((b) => b.client['使用方式']).length}</b>资料记载提供官方客户端的品牌</li>
+    <li><b>0</b>已取得的客户端真实图标 / 界面截图</li>
+    <li><b>0</b>本站已实机验证的客户端</li>
+    <li><b>{brands.filter((b) => b.logo).length}</b>已收录品牌 LOGO</li>
+    <li><b>{testCount}</b>资料库中的测速 / 检测记录</li>
+    <li><b>{st.records}</b>有节点延迟历史记录的品牌</li>
+    <li><b>{st.live}</b>当前处于有效期内的在线确认</li>
+  </ul>
+  <p class="small muted">以上数字由构建脚本从资料数据库实时计算。“0”表示确实尚无对应素材或验证，本站不以虚构数字或 AI 生成图片填充。</p>
+
+  <h2 id="clients">品牌专属客户端目录</h2>
+  <p>资料库对 34 家品牌的统一记载是“官方客户端，账号登录即可连接”，下载渠道“仅限官网”。由于尚未取得各客户端的真实图标，下方以品牌 LOGO 加文字入口呈现，不使用第三方客户端图标冒充。</p>
+  <ClientCards list={top12} />
+  <p><a href="/official-clients/">查看全部 {brands.length} 家品牌专属客户端并按系统筛选 »</a></p>
+
+  <h2 id="compat">客户端设备兼容性对比</h2>
+  <OsMatrix list={top12} />
+  <p><a href="/compatibility/">查看完整兼容性矩阵 »</a></p>
+
+  <h2 id="status">机场服务器运行状态中心</h2>
+  <p>本站把官网可达性、客户端服务状态与节点在线状态分开判断：官网能打开不代表全部节点在线，单张测速图也不能证明服务器当前在线。下表的“已核实”含义各不相同：官网可达性来自 {reachCheckedAt} 的单次访问检查，客户端服务与节点资料依据站长核实的资料库（{site.libraryDate} 核对），节点检测只有下列历史记录，均不是实时监控。</p>
+  <NodeTable list={top12} three />
+  <p><a href="/status/">进入服务器状态中心 »</a>　<a href="/status/nodes/">查看节点在线状态记录 »</a></p>
+
+  <h2 id="speed">真实测速研究与网络稳定性观察</h2>
+  <p>资料库共收录 {testCount} 条测速或检测记录，其中 {withSpeedImg.length} 家品牌附有站长提供的节点延迟整理图。延迟不等于下载速度，单次记录也不能证明长期稳定性。</p>
+  <ul class="list">
+    {withSpeedImg.map((b) => { const r = statusRecords.find((x) => x.brandId === b.slug); return <li><a href={`/speedtest/#${b.slug}`}>{b.display} 节点延迟记录</a>{r && <>：{r.checkedAtNote}，已测 {r.totalMonitored} 个节点，响应 {r.onlineCount} 个</>}</li>; })}
+  </ul>
+  <p><a href="/speedtest/">查看节点测速研究中心 »</a></p>
+
+  <h2 id="sub">第三方导入支持条件</h2>
+  <Notice />
+  <PolicyTable list={top12} />
+  <p><a href="/subscription/">了解第三方导入 »</a>　<a href="/subscription/policy/">查看全部品牌订阅权限政策 »</a></p>
+
+  <h2 id="price">机场套餐价格及权限对比</h2>
+  <PriceTable list={top12} />
+  <p><a href="/pricing/">查看全部品牌套餐价格 »</a></p>
+
+  <h2 id="brands">全部机场品牌目录</h2>
+  <ul class="grid tight">
+    {brands.map((b) => <li class="card"><Logo brand={b} size={40} /><div class="b"><a class="name" href={`/brands/${b.slug}/`} style="font-size:16px">{b.display}</a><p class="small muted">{b.nameEn || b.alias || '英文名暂无资料'}</p></div></li>)}
+  </ul>
+  <p class="small muted">第 13—34 家（{others.map((b) => b.display).join('、')}）为资料库收录的其他品牌，按资料库顺序排列。</p>
+
+  <h2 id="knowledge">第三方客户端知识中心</h2>
+  <p class="kb-sub">围绕 Clash、Shadowrocket（小火箭）与 Nextin，整理第三方订阅导入、客户端区别、适用设备及机场兼容性说明，帮助读者更快找到适合自己的客户端方案。</p>
+  <img class="kb-hero" src="/images/kb/kb-hero.svg" width="1200" height="280" loading="lazy" decoding="async" alt="第三方客户端示意图：品牌提供的订阅链接导入 Clash、Shadowrocket、Nextin 等第三方客户端后连接节点线路" />
+  <ul class="kb-cards">
+    <li class="kb-card">
+      <img src="/images/kb/kb-clash.svg" width="480" height="220" loading="lazy" decoding="async" alt="Clash 客户端知识配图：电脑、笔记本与手机多平台使用及规则分流示意" />
+      <div class="kb-body">
+        <h3><a href="/clients/clash/">Clash 客户端知识</a></h3>
+        <p class="kb-tag">订阅导入、客户端区别与品牌兼容记录</p>
+        <p>适合想了解 Clash、Clash Verge Rev、Clash Mi、FlClash 等客户端的读者。整理第三方订阅链接如何导入、哪些机场支持 Clash、不同客户端之间的区别，以及常见导入问题。</p>
+        <div class="acts"><a class="btn-solid" href="/clients/clash/">查看 Clash 客户端知识</a><a class="btn-line" href="/subscription/policy/">各品牌订阅政策</a></div>
+      </div>
+    </li>
+    <li class="kb-card">
+      <img src="/images/kb/kb-shadowrocket.svg" width="480" height="220" loading="lazy" decoding="async" alt="Shadowrocket 小火箭指南配图：iPhone 与 iPad 导入订阅条目示意" />
+      <div class="kb-body">
+        <h3><a href="/clients/shadowrocket/">Shadowrocket 小火箭指南</a></h3>
+        <p class="kb-tag">iOS 客户端区别、导入方式与使用说明</p>
+        <p>面向 iPhone 与 iPad 用户，整理 Shadowrocket 小火箭的基本用途、与 Clash 类客户端的区别，以及购买套餐后如何确认是否支持第三方导入。</p>
+        <div class="acts"><a class="btn-solid" href="/clients/shadowrocket/">查看小火箭指南</a><a class="btn-line" href="/download/ios/">iOS 机场客户端</a></div>
+      </div>
+    </li>
+    <li class="kb-card">
+      <img src="/images/kb/kb-nextin.svg" width="480" height="220" loading="lazy" decoding="async" alt="Nextin 使用知识配图：iOS 设备通过账号登录使用的示意" />
+      <div class="kb-body">
+        <h3><a href="/clients/nextin/">Nextin 使用知识</a></h3>
+        <p class="kb-tag">iOS 登录方式、兼容品牌与使用条件整理</p>
+        <p>整理 Nextin 的登录方式、适合的机场类型、不同品牌的兼容说明，以及购买前需要确认的使用条件，帮助读者更快了解其适合的使用场景。</p>
+        <div class="acts"><a class="btn-solid" href="/clients/nextin/">查看 Nextin 使用知识</a><a class="btn-line" href="/compatibility/">机场兼容性矩阵</a></div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="kb-more">
+    <section>
+      <h3>第三方客户端是什么？</h3>
+      <p>第三方客户端并非机场官方程序，而是帮助用户导入订阅链接、连接节点和管理规则的工具。它与品牌自己发布的<a href="/official-clients/">机场客户端</a>不同：官方客户端登录账号即可使用，第三方客户端则需要先从品牌方拿到订阅链接。</p>
+    </section>
+    <section>
+      <h3>不同客户端适合哪些用户？</h3>
+      <ul class="kb-fit">
+        <li><b>Clash</b>适合多平台用户</li>
+        <li><b>Shadowrocket</b>适合 iPhone / iPad 用户</li>
+        <li><b>Nextin</b>适合偏好 iOS 便捷登录方式的用户</li>
+      </ul>
+    </section>
+    <section>
+      <h3>购买前要确认什么？</h3>
+      <ul class="list">
+        <li>是否支持订阅链接</li>
+        <li>是否需要联系客服开通</li>
+        <li>是否有限定套餐</li>
+        <li>是否支持 Clash / Shadowrocket / Nextin</li>
+        <li>是否提供导入教程</li>
+      </ul>
+    </section>
+  </div>
+  <figure class="kb-flow">
+    <img src="/images/kb/kb-flow.svg" width="1200" height="240" loading="lazy" decoding="async" alt="第三方订阅导入流程图：购买品牌套餐、联系客服获取订阅链接、在第三方客户端导入、选择节点并连接" />
+    <figcaption class="small muted">第三方订阅导入的一般流程。本站收录的 {brands.length} 家品牌都需要联系客服才能拿到订阅链接，具体条件见<a href="/subscription/">第三方导入</a>；选品牌可参考<a href="/recommend/">机场推荐</a>。</figcaption>
+  </figure>
+
+  <h2 id="faq">客户端常见问题</h2>
+  {homeFaqs.map((f) => <details open><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  <p style="margin-top:10px"><a href="/faq/">查看全部 {faqs.length} 个常见问题 »</a></p>
+
+  <h2 id="articles">机场客户端原创文章</h2>
+  <div class="cols">
+    {Object.entries(articleGroups).map(([g, name]) => { const list = articles.filter((a) => a.data.group === g); return list.length > 0 && (
+      <section><h3>{name}</h3><ul class="list">{list.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul></section>
+    ); })}
+  </div>
+
+  <h2 id="news">客户端资讯与资料核实记录</h2>
+  <ul class="list">
+    {news.map((n) => <li><time datetime={n.date}>{n.date}</time>　<a href="/news/">{n.title}</a></li>)}
+    {updates.slice(0, 1).map((u) => <li><time datetime={u.date}>{u.date}</time>　<a href="/updates/">{u.items[0]}</a></li>)}
+  </ul>
+  <p>各项资料的核实状态（品牌方提供、资料核对、实际测试、历史资料、待核实）见<a href="/verification/">资料核实中心</a>。</p>
+
+  <h2 id="about">网站维护说明与商业合作披露</h2>
+  <div class="box">
+    <p>本站由{site.maintainer}统一维护，不设个人作者。内容依据站长提供的品牌资料库整理，并注明资料版本日期；尚未核实的字段保留“待核实”或“暂无资料”。</p>
+    <p>本站是含商业推广链接的品牌资料与客户端导航网站，与所展示的品牌存在推广合作关系，不是独立认证机构，也不是任何品牌的官方网站或官方客服。详见<a href="/about/">关于本站</a>、<a href="/sources/">资料来源</a>与<a href="/affiliate-disclosure/">商业合作披露</a>；发现错误可通过<a href="/corrections/">更正记录</a>页面说明的方式反馈。</p>
+  </div>
+</Base>

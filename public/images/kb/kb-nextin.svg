@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#dfe8f2"/></linearGradient></defs>
+  <rect width="480" height="220" fill="url(#b)"/>
+  <g fill="none" stroke="#c9d6e4"><path d="M0 55h480M0 110h480M0 165h480M120 0v220M240 0v220M360 0v220"/></g>
+  <!-- 手机 + 账号登录示意 -->
+  <g fill="#fff" stroke="#245b88" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="96" y="32" width="88" height="158" rx="13"/><path d="M129 176h22" fill="none"/>
+    <rect x="232" y="62" width="176" height="96" rx="10"/>
+  </g>
+  <g fill="none" stroke="#245b88" stroke-width="4" stroke-linecap="round"><circle cx="140" cy="82" r="14"/><path d="M116 128a24 20 0 0 1 48 0"/></g>
+  <g fill="none" stroke="#7fb2de" stroke-width="3" stroke-linecap="round"><rect x="250" y="80" width="140" height="22" rx="5"/><rect x="250" y="116" width="140" height="22" rx="5"/></g>
+  <g fill="#203b57"><circle cx="264" cy="127" r="3.500"/><circle cx="276" cy="127" r="3.500"/><circle cx="288" cy="127" r="3.500"/><circle cx="300" cy="127" r="3.500"/></g>
+  <path d="M262 91h56" stroke="#203b57" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="#203b57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M192 110h30M212 100l10 10-10 10"/></g>
+</svg>

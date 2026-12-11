@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands, speedImageOf } from '../data/brands';
+import { site } from '../data/site';
+---
+<Base title="资料来源 - 机场客户端使用的原始资料与图片素材说明" description="机场客户端资料来源说明：列出本站使用的品牌资料库、品牌方公告、品牌 LOGO 与节点延迟整理图的来源、版本日期与使用许可，以及尚未取得的资料类型。" path="/sources/" crumbs={[{ name: '资料来源', href: '/sources/' }]}>
+  <h1>资料来源</h1>
+  <p class="lead">本站全部内容基于以下原始资料整理。资料由站长提供；本站在各页面注明资料版本日期，并把“资料有记载”与“已实际核实”分开说明（见<a href="/verification/">资料核实中心</a>）。</p>
+
+  <h2>文字资料</h2>
+  <div class="tw"><table>
+    <thead><tr><th>资料</th><th>版本 / 收录日期</th><th>内容</th><th>用于</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">机场资料库（34 家）</th><td class="n">{site.libraryDate}</td><td class="small">34 家品牌的品牌概况、线路节点、套餐价格、流量规则、设备与客户端、优惠码、客服、购买流程、节点测速与实测；推广链接表；宽带节点实测时段总览</td><td class="small">品牌详情、客户端目录、兼容性、订阅政策、价格、测速、状态记录</td></tr>
+      <tr><th scope="row">推荐机场资料库（20 家，旧版）</th><td class="n">2026-12-08</td><td class="small">上一版资料库，已被 34 家版取代</td><td class="small">仅用于政策变更历史的对照，不再作为页面数据来源</td></tr>
+      <tr><th scope="row">品牌方官网客户端说明公告</th><td class="n">2026-11-06</td><td class="small">关于暂停第三方订阅链接、推荐官网客户端的通用公告</td><td class="small">第三方导入专题、客户端资讯、政策变更历史</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>图片素材</h2>
+  <div class="tw"><table>
+    <thead><tr><th>素材</th><th>数量</th><th>来源</th><th>使用许可</th><th>处理方式</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">品牌 LOGO</th><td>{brands.filter((b) => b.logo).length}</td><td class="small">站长提供的品牌图标素材；其余 {brands.filter((b) => !b.logo).length} 家品牌暂无 LOGO，以文字标识代替</td><td class="small">站长授权本站使用；商标权利归各品牌所有，仅用于指代对应品牌</td><td class="small">统一缩放为 192×192 WebP</td></tr>
+      <tr><th scope="row">节点延迟整理图</th><td>{brands.filter((b) => speedImageOf(b.slug)).length}</td><td class="small">站长提供，依据客户端节点延迟测试数据整理制作</td><td class="small">站长授权本站使用</td><td class="small">缩放至 1200 像素宽并转为 WebP，未改动内容</td></tr>
+      <tr><th scope="row">客户端真实图标</th><td>0</td><td class="small">尚未取得</td><td>—</td><td class="small">以品牌 LOGO 加文字入口代替，并明确标识</td></tr>
+      <tr><th scope="row">客户端界面截图</th><td>0</td><td class="small">尚未取得</td><td>—</td><td class="small">不使用 AI 生成的界面图</td></tr>
+      <tr><th scope="row">支持设备图片</th><td>0</td><td class="small">尚未取得</td><td>—</td><td class="small">以文字矩阵呈现</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>本站没有的资料</h2>
+  <ul class="list prose">
+    <li>各品牌官网域名（资料库仅记载 FLYV 一家）、客户端安装包直链、客户端软件名称与版本号。</li>
+    <li>任何品牌的实时或持续监测数据、官网可达性记录、维护公告（通用公告除外）。</li>
+    <li>客户端安全检测结果、下载量、用户评价与评分。</li>
+    <li>各品牌客服的具体链接或账号。</li>
+  </ul>
+  <p class="prose">上述内容在取得可靠来源之前保持空缺。如果你是品牌方并希望提供官方资料或更正信息，请参见<a href="/contact/">联系本站</a>。</p>
+</Base>

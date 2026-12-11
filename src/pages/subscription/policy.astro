@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import PolicyTable from '../../components/PolicyTable.astro';
+import { brands } from '../../data/brands';
+---
+<Base title="机场订阅权限政策 - 34 家品牌第三方导入政策数据库" description="订阅权限政策数据库：逐品牌记录是否支持第三方导入、是否默认提供订阅链接、是否需要额外申请、套餐限制、资料来源与最近核实日期，并保留政策变更历史。" path="/subscription/policy/" crumbs={[{ name: '第三方导入', href: '/subscription/' }, { name: '订阅权限政策', href: '/subscription/policy/' }]}>
+  <h1>机场订阅权限政策数据库</h1>
+  <p class="lead">本页是<a href="/subscription/">第三方导入</a>专题的数据部分：每个品牌一行，字段分别读取该品牌自己的资料，不把某一品牌的条件套用到其他品牌。资料没有写明的字段如实标记为“资料未列出”。</p>
+  <Meta scope="34 家品牌的订阅政策字段，核实级别均为“资料核对”" />
+  <PolicyTable list={brands} full />
+  <Notice />
+
+  <h2>政策变更历史</h2>
+  <div class="tw"><table>
+    <thead><tr><th>资料日期</th><th>适用范围</th><th>记录内容</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td class="n">2026-12-09</td><td class="small">资料库 34 家品牌</td><td class="small">34 家均记为“可导入 Clash：支持”；订阅链接需联系客服获取，或购买套餐后联系客服开通。灵动云的记载由“面向符合条件的高流量套餐”改为“所有套餐都可联系客服获取”。新增 14 家品牌的政策记录。</td><td class="small">机场资料库（34 家，2026-12-09 版）</td></tr>
+      <tr><td class="n">2026-12-08</td><td class="small">资料库 20 家品牌</td><td class="small">“可导入 Clash：支持”；订阅链接需联系客服获取，或购买套餐后联系客服开通。灵动云品牌概述当时写为面向“符合条件的高流量套餐”。</td><td class="small">推荐机场资料库（20 家，2026-12-08 版）</td></tr>
+      <tr><td class="n">2026-11-06</td><td class="small">品牌方通用公告（公告自述适用于当时收录的多家机场）</td><td class="small">暂时停止提供第三方客户端订阅链接，建议改用官网客户端；已购套餐不因此失效；恢复时间未承诺。</td><td class="small">官网客户端说明公告（2026-11-06 收录）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">今后任一品牌政策变化并经核实后，将在此追加记录并更新对应品牌的核实日期，旧记录保留不删。</p>
+
+  <h2>字段说明</h2>
+  <ul class="list prose">
+    <li><strong>是否支持第三方导入</strong>：34 家的“可导入 Clash”字段均为“支持”，本站标为“支持，需联系客服”，并在同一格写出该品牌自己的条件。</li>
+    <li><strong>套餐限制</strong>：灵动云的资料写明“所有套餐都可联系客服获取”；其余品牌的资料没有列出档位限制，本站如实标为“资料未列出”，不替品牌承诺没有限制。</li>
+    <li><strong>最近核实</strong>：指资料库版本日期，不代表本站在该日期联系过品牌客服。</li>
+  </ul>
+</Base>

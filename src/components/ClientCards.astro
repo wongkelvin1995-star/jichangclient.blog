@@ -1,0 +1,28 @@
+---
+import { osList, osStatusMeta, clientEntry, subPolicy, type Brand } from '../data/brands';
+import Logo from './Logo.astro';
+import Aff from './Aff.astro';
+interface Props { list: Brand[]; filterable?: boolean }
+const { list } = Astro.props;
+---
+<ul class="grid" data-client-list>
+  {list.map((b) => { const c = clientEntry(b); const p = subPolicy(b); return (
+    <li class="card"
+      data-brand={b.slug}
+      data-os={osList.filter((o) => b.os[o.key].status !== 'unlisted').map((o) => o.key).join(' ')}
+      data-cond={osList.filter((o) => /Nextin/.test(b.os[o.key].note)).map((o) => o.key).join(' ')}
+      data-policy={p.kind}>
+      <Logo brand={b} />
+      <div class="b">
+        <a class="name" href={`/brands/${b.slug}/`}>{c.name} <span class="rank">#{b.order}</span></a>
+        <p>{osList.map((o) => { const s = b.os[o.key]; const m = osStatusMeta[s.status]; return <span class={`st ${m.kind}`} title={`${o.name}：${m.label}${s.note ? '；' + s.note : ''}`} style="margin:0 3px 3px 0;font-weight:400">{o.name}</span>; })}</p>
+        <dl class="facts">
+          <dt>下载来源</dt><dd>品牌官网用户中心（需登录）</dd>
+          <dt>版本</dt><dd>{c.version}</dd>
+          <dt>第三方导入</dt><dd>{p.kind === 'A' ? '订阅链接不直接显示，需联系客服获取' : '购买后联系客服开通'}</dd>
+        </dl>
+        <div class="acts"><a class="btn-line" href={`/brands/${b.slug}/#client`}>查看客户端下载</a><Aff brand={b} label="查看品牌套餐" /></div>
+      </div>
+    </li>
+  ); })}
+</ul>

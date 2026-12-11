@@ -1,0 +1,161 @@
+{
+ "logos": {
+  "breezenet": {
+   "file": "/images/brands/breezenet-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/breezenet.webp"
+  },
+  "dalaoyun": {
+   "file": "/images/brands/dalaoyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/dalaoyun.webp"
+  },
+  "feimaoyun": {
+   "file": "/images/brands/feimaoyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/feimaoyun.webp"
+  },
+  "firefly": {
+   "file": "/images/brands/firefly-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/firefly.webp"
+  },
+  "flyv": {
+   "file": "/images/brands/flyv-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/flyv.webp"
+  },
+  "guangsuyun": {
+   "file": "/images/brands/guangsuyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/guangsuyun.webp"
+  },
+  "kuajie": {
+   "file": "/images/brands/kuajie-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/kuajie.webp"
+  },
+  "lingdongyun": {
+   "file": "/images/brands/lingdongyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/lingdongyun.webp"
+  },
+  "lingmao": {
+   "file": "/images/brands/lingmao-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/lingmao.webp"
+  },
+  "muguang": {
+   "file": "/images/brands/muguang-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/muguang-jiasu.webp"
+  },
+  "quanqiuyun": {
+   "file": "/images/brands/quanqiuyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/quanqiuyun.webp"
+  },
+  "shanyue": {
+   "file": "/images/brands/shanyue-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/shanyue.webp"
+  },
+  "sogoyun": {
+   "file": "/images/brands/sogoyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/sogoyun.webp"
+  },
+  "tiziyun": {
+   "file": "/images/brands/tiziyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/tiziyun.webp"
+  },
+  "u1s1": {
+   "file": "/images/brands/u1s1-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/u1s1.webp"
+  },
+  "wavenet": {
+   "file": "/images/brands/wavenet-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/wavenet.webp"
+  },
+  "weituyun": {
+   "file": "/images/brands/weituyun-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/weituyun.webp"
+  },
+  "wuyou": {
+   "file": "/images/brands/wuyou-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/wuyou.webp"
+  },
+  "xingdaomeng": {
+   "file": "/images/brands/xingdaomeng-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/xingdaomeng.webp"
+  },
+  "yinxingren": {
+   "file": "/images/brands/yinxingren-logo.webp",
+   "width": 192,
+   "height": 192,
+   "source": "source-data/brand-logos/yinxingren.webp"
+  }
+ },
+ "speedtests": {
+  "lingdongyun": {
+   "file": "/images/speedtests/lingdongyun-node-latency-record.webp",
+   "width": 1200,
+   "height": 1281,
+   "bytes": 129892,
+   "source": "source-data/speedtest-images/灵动云 节点延迟图.png"
+  },
+  "muguang": {
+   "file": "/images/speedtests/muguang-node-latency-record.webp",
+   "width": 1200,
+   "height": 1810,
+   "bytes": 154154,
+   "source": "source-data/speedtest-images/暮光加速 节点延迟图.png"
+  },
+  "flyv": {
+   "file": "/images/speedtests/flyv-node-latency-record.webp",
+   "width": 1200,
+   "height": 1811,
+   "bytes": 165102,
+   "source": "source-data/speedtest-images/FLYV 节点延迟图.png"
+  },
+  "yinxingren": {
+   "file": "/images/speedtests/yinxingren-node-latency-record.webp",
+   "width": 1200,
+   "height": 1804,
+   "bytes": 143582,
+   "source": "source-data/speedtest-images/隐形人 节点延迟图.png"
+  },
+  "tiziyun": {
+   "file": "/images/speedtests/tiziyun-node-latency-record.webp",
+   "width": 1200,
+   "height": 1800,
+   "bytes": 157608,
+   "source": "source-data/speedtest-images/梯子云 节点延迟图.png"
+  }
+ }
+}

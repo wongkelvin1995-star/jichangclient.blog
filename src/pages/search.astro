@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="站内搜索 - 机场客户端" description="在机场客户端站内搜索品牌、客户端、操作系统、文章与常见问题。" path="/search/" noindex crumbs={[{ name: '站内搜索', href: '/search/' }]}>
+  <h1 style="font-size:30px">站内搜索</h1>
+  <form class="search" action="/search/" method="get" role="search" style="max-width:560px">
+    <input type="search" name="q" id="q" aria-label="搜索关键词" placeholder="输入品牌、系统或问题，例如：隐形人 Linux" />
+    <button type="submit">搜索</button>
+  </form>
+  <p id="sum" class="muted" role="status" aria-live="polite">输入关键词后开始搜索。搜索在浏览器本地完成，可用空格分隔多个词。</p>
+  <ol id="res" class="list prose"></ol>
+  <noscript><p>站内搜索需要启用 JavaScript。也可以直接浏览<a href="/brands/">品牌目录</a>、<a href="/official-clients/">专属客户端目录</a>与<a href="/faq/">常见问题</a>。</p></noscript>
+  <script is:inline>
+  (async () => {
+    const q = (new URLSearchParams(location.search).get('q') || '').trim();
+    const input = document.getElementById('q'), sum = document.getElementById('sum'), res = document.getElementById('res');
+    input.value = q; if (!q) return;
+    sum.textContent = '正在搜索…';
+    let items;
+    try { items = await (await fetch('/search-index.json')).json(); } catch { sum.textContent = '搜索索引加载失败，请稍后重试。'; return; }
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = items.map((it) => {
+      const t = it.t.toLowerCase(), k = (it.k || '').toLowerCase(); let s = 0;
+      for (const w of terms) { if (t.includes(w)) s += 5; else if (k.includes(w)) s += 1; else return null; }
+      if (it.c === '品牌') s += 2;
+      return { it, s };
+    }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40);
+    sum.textContent = hits.length ? '“' + q + '”共找到 ' + hits.length + ' 条结果' : '没有找到与“' + q + '”相关的内容，可以换一个更短的词试试。';
+    for (const { it } of hits) {
+      const li = document.createElement('li'), a = document.createElement('a'), tag = document.createElement('span'), p = document.createElement('div');
+      a.href = it.u; a.textContent = it.t; tag.className = 'ad'; tag.textContent = it.c;
+      p.className = 'small muted'; p.textContent = (it.k || '').slice(0, 90);
+      li.append(a, tag, p); res.append(li);
+    }
+  })();
+  </script>
+</Base>

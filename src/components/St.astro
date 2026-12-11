@@ -1,0 +1,5 @@
+---
+interface Props { kind: 'ok' | 'warn' | 'bad' | 'unknown'; label: string; title?: string }
+const { kind, label, title } = Astro.props;
+---
+<span class={`st ${kind}`} title={title}>{label}</span>

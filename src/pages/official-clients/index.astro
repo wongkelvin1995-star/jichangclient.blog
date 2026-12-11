@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Meta from '../../components/Meta.astro';
+import ClientCards from '../../components/ClientCards.astro';
+import { brands, osList } from '../../data/brands';
+import { site } from '../../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '机场品牌专属客户端目录', numberOfItems: brands.length,
+  itemListElement: brands.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: `${b.display}官方客户端`, url: `${site.url}/brands/${b.slug}/` })) }];
+---
+<Base title="机场专属客户端 - 34 家品牌官方客户端目录与系统筛选" description="机场专属客户端分类中心：按品牌、操作系统与第三方导入条件筛选 34 家机场品牌的官方客户端，标明支持状态、下载来源与资料核实情况。" path="/official-clients/" crumbs={[{ name: '品牌专属客户端', href: '/official-clients/' }]} schema={schema}>
+  <h1>机场专属客户端目录</h1>
+  <p class="lead">品牌专属客户端是机场品牌自己发布的软件，通常用品牌账号登录即可连接，不需要手动导入订阅。本页列出资料库中全部 {brands.length} 家品牌的官方客户端条目，可按操作系统和订阅链接获取方式筛选。筛选只是隐藏不符合条件的条目，所有内容都在页面 HTML 中。</p>
+  <Meta scope="核对资料库中 34 家品牌的“设备与客户端”字段；客户端名称、版本、图标与截图均未取得" />
+  <Disclosure />
+
+  <form class="filters" data-filter aria-label="客户端筛选">
+    <label>操作系统 <select name="os"><option value="">全部系统</option>{osList.map((o) => <option value={o.key}>{o.name}</option>)}</select></label>
+    <label>支持状态 <select name="state"><option value="">全部</option><option value="plain">使用品牌官方客户端</option><option value="cond">iOS 通过 Nextin 使用</option></select></label>
+    <label>订阅链接获取 <select name="policy"><option value="">全部</option><option value="A">不直接显示，需联系客服获取</option><option value="B">购买后联系客服开通</option></select></label>
+    <label>品牌 <select name="brand"><option value="">全部品牌</option>{brands.map((b) => <option value={b.slug}>{b.display}</option>)}</select></label>
+    <button type="reset">重置</button>
+    <span data-count role="status" aria-live="polite">共 {brands.length} 项</span>
+  </form>
+  <ClientCards list={brands} />
+  <p class="hide box" data-empty>没有符合条件的客户端条目。资料未列出不等于不支持，可查看<a href="/compatibility/">兼容性矩阵</a>中的“待核实”项并向品牌客服确认。</p>
+
+  <h2>支持状态如何划分</h2>
+  <div class="tw"><table>
+    <thead><tr><th>状态</th><th>含义</th><th>当前数量</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">品牌方明确支持</th><td>品牌资料的“支持系统”字段列出该系统</td><td>见<a href="/compatibility/">兼容性矩阵</a></td></tr>
+      <tr><th scope="row">已实际验证</th><td>本站在真实设备上安装并登录验证</td><td>0（尚未开展）</td></tr>
+      <tr><th scope="row">明确支持（iOS 通过 Nextin）</th><td>iOS 端通过 Nextin 使用，状态同为“品牌方明确支持”，各品牌原文见<a href="/clients/nextin/">Nextin</a></td><td>{brands.filter((b) => /Nextin/.test(b.os.ios.note)).length} 家品牌的 iOS 端</td></tr>
+      <tr><th scope="row">暂未提供</th><td>品牌方明确表示不提供</td><td>0（资料中没有明确“不提供”的表述）</td></tr>
+      <tr><th scope="row">待核实</th><td>资料未列出该系统，不默认支持或不支持</td><td>主要为 Linux；另有 {brands.filter((b) => b.osFieldMissing).length} 家品牌（{brands.filter((b) => b.osFieldMissing).map((b) => b.display).join('、')}）的资料未填写“支持系统”字段</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>关于客户端图标与截图</h2>
+  <p class="prose">本站目前没有取得任何品牌客户端的真实 APP 图标或界面截图，因此条目使用品牌 LOGO 与文字入口。本站不会用 AI 生成的界面图，也不会用 Clash 等第三方客户端的图标代替。取得原始素材后会补充到品牌详情页，并注明来源、版本与日期。</p>
+  <Notice />
+
+  <script is:inline>
+  (() => {
+    const form = document.querySelector('[data-filter]'), items = [...document.querySelectorAll('[data-client-list] > li')];
+    const count = document.querySelector('[data-count]'), empty = document.querySelector('[data-empty]');
+    const apply = () => {
+      const f = Object.fromEntries(new FormData(form)); let n = 0;
+      for (const li of items) {
+        const os = li.dataset.os.split(' '), cond = li.dataset.cond.split(' ').filter(Boolean);
+        let ok = (!f.os || os.includes(f.os)) && (!f.policy || li.dataset.policy === f.policy) && (!f.brand || li.dataset.brand === f.brand);
+        if (ok && f.state === 'cond') ok = f.os ? cond.includes(f.os) : cond.length > 0;
+        if (ok && f.state === 'plain') ok = f.os ? !cond.includes(f.os) : cond.length === 0;
+        li.classList.toggle('hide', !ok); if (ok) n++;
+      }
+      count.textContent = '共 ' + n + ' 项'; empty.classList.toggle('hide', n > 0);
+    };
+    form.addEventListener('change', apply); form.addEventListener('reset', () => setTimeout(apply));
+    const q = new URLSearchParams(location.search).get('os'); if (q && form.os.querySelector('[value="' + CSS.escape(q) + '"]')) { form.os.value = q; apply(); }
+  })();
+  </script>
+</Base>

@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Notice from '../../components/Notice.astro';
+import Meta from '../../components/Meta.astro';
+import { brands, top12 } from '../../data/brands';
+import { thirdClients } from '../../data/content';
+---
+<Base title="客户端目录 - 机场品牌专属客户端与第三方客户端分类" description="客户端目录：区分机场品牌专属客户端与 Clash、Shadowrocket、Nextin 等第三方客户端两大类，说明各自的使用前提、获取来源与对应的品牌政策入口。" path="/clients/" crumbs={[{ name: '客户端目录', href: '/clients/' }]}>
+  <h1>客户端目录</h1>
+  <p class="lead">与机场服务相关的客户端可以分成两类：一类由机场品牌自己发布，登录品牌账号即可使用；另一类是通用的第三方客户端，需要导入品牌提供的订阅链接。两类客户端的获取条件完全不同，本目录按此分类。</p>
+  <Meta scope="客户端分类依据资料库“设备与客户端”字段；第三方客户端条目仅说明其与品牌政策的关系" />
+
+  <h2>一、品牌专属客户端</h2>
+  <div class="tw"><table>
+    <thead><tr><th>特征</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">发布主体</th><td>机场品牌方</td></tr>
+      <tr><th scope="row">使用前提</th><td>注册品牌账号并购买套餐，账号登录即可连接</td></tr>
+      <tr><th scope="row">获取来源</th><td>品牌官网用户中心（资料库对 {brands.length} 家品牌的统一记载）</td></tr>
+      <tr><th scope="row">是否需要订阅链接</th><td>不需要</td></tr>
+    </tbody>
+  </table></div>
+  <p>前 12 家品牌的客户端条目：{top12.map((b, i) => <><a href={`/brands/${b.slug}/#client`}>{b.display}</a>{i < 11 && '、'}</>)}。</p>
+  <p><a href="/official-clients/">进入品牌专属客户端目录并按系统筛选 »</a>　<a href="/download/">查看官方下载来源索引 »</a></p>
+
+  <h2>二、第三方客户端</h2>
+  <div class="tw"><table>
+    <thead><tr><th>客户端</th><th>在本站资料中的角色</th><th>使用前提</th><th>专题</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Clash 系客户端</th><td class="small">34 家品牌的“可导入 Clash”字段均记为支持</td><td class="small">需先向品牌客服申请或开通订阅链接</td><td><a href="/clients/clash/">{thirdClients.clash.h1}</a></td></tr>
+      <tr><th scope="row">Shadowrocket 小火箭</th><td class="small">各品牌“第三方客户端”字段均有提及</td><td class="small">iOS 平台；同样需要订阅链接</td><td><a href="/clients/shadowrocket/">{thirdClients.shadowrocket.h1}</a></td></tr>
+      <tr><th scope="row">Nextin</th><td class="small">灵动云、微风网络、大佬云的 iOS 端使用方式</td><td class="small">获取方式需联系品牌客服</td><td><a href="/clients/nextin/">{thirdClients.nextin.h1}</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">本站不提供第三方客户端的下载链接，也不对其安全性作保证；请以各软件的官方发布渠道为准。</p>
+
+  <h2>两类客户端怎么选</h2>
+  <div class="tw"><table>
+    <thead><tr><th>对比项</th><th>品牌专属客户端</th><th>第三方客户端</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">上手难度</th><td>登录即用</td><td>需导入订阅并了解基本配置</td></tr>
+      <tr><th scope="row">获取条件</th><td>购买套餐即可</td><td>需额外向客服申请订阅链接，可能有套餐条件</td></tr>
+      <tr><th scope="row">节点更新</th><td>由品牌统一推送</td><td>依赖订阅接口与软件自身</td></tr>
+      <tr><th scope="row">客服支持</th><td>品牌客服按统一流程排查</td><td>需自行兼顾软件设置</td></tr>
+      <tr><th scope="row">自定义规则</th><td>取决于客户端功能（资料未详述）</td><td>通常更灵活</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">上表前四行依据 2026-11-06 收录的品牌方通用公告中的对比说明整理，属于品牌方视角的表述。</p>
+  <Notice />
+</Base>

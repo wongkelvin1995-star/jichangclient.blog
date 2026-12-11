@@ -1,0 +1,8 @@
+# Cloudflare Pages 301 重定向：只为确有可能被访问的旧式 / 别名路径设置，避免重复 URL
+/index.html / 301
+/brand/* /brands/:splat 301
+/client/* /clients/:splat 301
+/third-party/ /subscription/ 301
+/policy/ /subscription/policy/ 301
+/price/ /pricing/ 301
+/disclosure/ /affiliate-disclosure/ 301

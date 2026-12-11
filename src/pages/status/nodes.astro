@@ -1,0 +1,40 @@
+﻿---
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import St from '../../components/St.astro';
+import { brands, bySlug } from '../../data/brands';
+import { statusRecords, evaluate, buildTime } from '../../data/status';
+import { site } from '../../data/site';
+const noRec = brands.filter((b) => !statusRecords.some((r) => r.brandId === b.slug));
+---
+<Base title="机场节点在线状态 - 已测节点响应记录与监测范围明细" description="机场节点在线状态记录明细：列出每条节点检测的时间、已测数量、响应与超时数量、超时节点、监测范围、测试方法、有效期及证据出处，全部为历史检测记录。" path="/status/nodes/" crumbs={[{ name: '服务器状态', href: '/status/' }, { name: '节点在线状态', href: '/status/nodes/' }]}>
+  <h1>机场节点在线状态记录</h1>
+  <p class="lead">本页是<a href="/status/">服务器状态中心</a>的明细部分，按统一数据结构列出每一条节点检测记录。目前共有 {statusRecords.length} 条，全部是站长提供的单次历史检测，没有持续监测数据。</p>
+  <Meta scope="6 条客户端节点延迟检测记录；记录由站长提供，本站未复测" />
+
+  {statusRecords.map((r) => { const b = bySlug(r.brandId), v = evaluate(r, buildTime); return (
+    <section id={r.brandId}>
+      <h2><a href={`/brands/${b.slug}/`}>{b.display}</a> 节点检测记录</h2>
+      <div class="tw"><table class="kv"><tbody>
+        <tr><th>当前显示状态</th><td><St kind={v.kind} label={v.label} /> <span class="small">当次结论：{v.atCheck}</span></td></tr>
+        <tr><th>数据来源 statusSource</th><td class="small">{r.statusSource}</td></tr>
+        <tr><th>检测时间 checkedAt</th><td class="small">{r.checkedAtNote}</td></tr>
+        <tr><th>已监测数量 totalMonitored</th><td>{r.totalMonitored}</td></tr>
+        <tr><th>响应数量 onlineCount</th><td>{r.onlineCount}</td></tr>
+        <tr><th>超时数量 offlineCount</th><td>{r.offlineCount}{r.offlineCount > 0 && `（${r.timeoutNodes}）`}</td></tr>
+        <tr><th>未知数量 unknownCount</th><td>{r.unknownCount}</td></tr>
+        <tr><th>监测范围完整 coverageComplete</th><td class="small">{r.coverageComplete ? '是' : '否'}——{r.coverageNote}</td></tr>
+        <tr><th>测试方法 testMethod</th><td class="small">{r.testMethod}</td></tr>
+        <tr><th>有效期至 expiresAt</th><td class="small"><time datetime={r.expiresAt}>{r.expiresAt.slice(0, 16).replace('T', ' ')} UTC</time>（检测后 {site.statusTtlHours} 小时；日期区间记录按区间最晚日期计算）</td></tr>
+        <tr><th>证据出处 evidenceReference</th><td class="small">{r.evidenceReference}；整理图见<a href={`/speedtest/#${b.slug}`}>节点测速</a></td></tr>
+      </tbody></table></div>
+    </section>
+  ); })}
+
+  <h2>暂无节点检测记录的品牌（{noRec.length} 家，待核实）</h2>
+  <p>{noRec.map((b, i) => <><a href={`/brands/${b.slug}/`}>{b.display}</a>{i < noRec.length - 1 && '、'}</>)}</p>
+  <p class="small muted">其中浪网在资料库中有一条节点实测条目，但数据栏写明“待补充”，因此不计入检测记录。部分品牌另有品牌方提供的测速数据，那是速度测试而非在线状态检测，收录在<a href="/speedtest/">节点测速</a>。</p>
+
+  <h2>为什么不显示在线率</h2>
+  <p class="prose">在线率需要在一段时间内按固定间隔反复检测才能计算。本站每个品牌最多只有一次检测，用“60 个节点全部响应”去推出一个百分之百的在线率，是不成立的推断。因此本页只陈述“某次检测中多少个节点响应”，不换算百分比，也不据此对品牌排序。</p>
+</Base>

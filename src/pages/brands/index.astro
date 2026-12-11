@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Logo from '../../components/Logo.astro';
+import Meta from '../../components/Meta.astro';
+import { brands, top12, others, yuan } from '../../data/brands';
+import { site } from '../../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '机场品牌目录', numberOfItems: brands.length,
+  itemListElement: brands.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.display, url: `${site.url}/brands/${b.slug}/` })) }];
+---
+<Base title="机场品牌目录 - 34 家机场品牌资料与专属客户端入口" description="机场客户端收录的全部机场品牌目录：每家品牌的核心定位、成立时间、节点数量、最低套餐价格与品牌详情页入口，资料依据站长提供的品牌资料库整理。" path="/brands/" crumbs={[{ name: '品牌目录', href: '/brands/' }]} schema={schema}>
+  <h1>机场品牌目录</h1>
+  <p class="lead">本站目前读取了 {brands.length} 家机场品牌的资料。前 12 家按站长指定的推荐展示顺序排列，其余 {others.length} 家按资料库收录顺序排列。每个品牌详情页都包含专属客户端、官方下载来源、套餐价格、第三方导入条件、客服渠道与状态记录。</p>
+  <Meta scope="核对资料库中 34 家品牌的基本信息、线路节点与套餐字段" />
+  <Disclosure />
+  {[['前 12 家品牌（站长指定展示顺序）', top12], ['资料库收录的其他品牌', others]].map(([h, list]: any) => (
+    <>
+      <h2>{h}</h2>
+      <div class="tw"><table>
+        <thead><tr><th>顺序</th><th>品牌</th><th>英文名</th><th>成立时间</th><th>核心定位</th><th>节点数（资料）</th><th>最低月付</th></tr></thead>
+        <tbody>{list.map((b: any) => (
+          <tr><td class="n">{b.order}</td><th scope="row"><span style="display:inline-flex;align-items:center;gap:8px"><Logo brand={b} size={32} /><a href={`/brands/${b.slug}/`}>{b.display}</a></span></th>
+            <td class="small">{b.nameEn || '暂无资料'}</td><td class="small n">{b.founded || '暂无资料'}</td><td class="small">{b.positioning}</td><td class="n">{b.nodeTotal || '暂无资料'}</td><td class="n">{yuan(b.minMonthly?.prices['月付'])}</td></tr>
+        ))}</tbody>
+      </table></div>
+    </>
+  ))}
+  <p>想按使用需求比较品牌，请看<a href="/recommend/">机场推荐</a>；只关心客户端与系统支持，请看<a href="/official-clients/">品牌专属客户端</a>。</p>
+</Base>

@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import St from '../../components/St.astro';
+import NodeTable from '../../components/NodeTable.astro';
+import { brands } from '../../data/brands';
+import { statusStats, buildTime, reachCheckedAt, reachMethod } from '../../data/status';
+import { site } from '../../data/site';
+const s = statusStats();
+const flyv = brands.find((b) => b.slug === 'flyv')!;
+---
+<Base title="机场服务器状态 - 官网可达性、客户端服务与节点状态核查中心" description="机场服务器状态核查中心：分别记录各机场品牌的官网可达性、客户端服务状态与节点在线状态，注明检测时间、监测范围与有效期。本站未接入实时监控，不展示虚构在线率。" path="/status/" crumbs={[{ name: '服务器状态', href: '/status/' }]}>
+  <h1>机场服务器状态核查中心</h1>
+  <div class="notice">
+    <strong class="t">本页不是实时监控</strong>
+    <p>本站没有获得授权的状态接口或监测数据源，也不探测任何品牌的节点服务器。下表的“已核实”有三种依据：官网可达性是 {reachCheckedAt} 对各品牌官网首页的单次访问检查；客户端服务与节点资料依据站长核实的资料库（{site.libraryDate} 核对）；节点检测只有站长提供的单次历史记录。“已核实”不等于“当前在线”，本站不显示在线率百分比。</p>
+  </div>
+  <Meta scope={`${s.reachOk} 家品牌官网的单次访问检查；${s.records} 家品牌的单次节点延迟记录；客户端服务为资料核实，无实机验证`} />
+
+  <ul class="stats">
+    <li><b>{brands.length}</b>纳入核查的品牌</li>
+    <li><b>{s.records}</b>有节点检测记录的品牌</li>
+    <li><b>{s.live}</b>有效期内确认在线的品牌</li>
+    <li><b>{s.historical}</b>节点检测记录已过有效期</li>
+    <li><b>{s.pending}</b>仅资料核实、无节点检测记录</li>
+    <li><b>{s.reachOk}</b>官网当次可访问</li>
+  </ul>
+  <p class="small muted">页面生成时间：<time datetime={buildTime.toISOString()}>{buildTime.toISOString().slice(0, 16).replace('T', ' ')} UTC</time>。有效期在页面生成时判定。</p>
+
+  <h2 id="three">三类状态独立判断</h2>
+  <div class="tw"><table>
+    <thead><tr><th>状态类别</th><th>它说明什么</th><th>它不能说明什么</th><th>本站当前数据</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">品牌官网可达性</th><td class="small">官网页面能否打开</td><td class="small">不代表节点服务器在线</td><td><St kind="ok" label="已核实" /><div class="small">{s.reachOk} / {brands.length} 家当次可访问（{reachCheckedAt}，{reachMethod}）</div></td></tr>
+      <tr><th scope="row">客户端服务状态</th><td class="small">客户端能否登录并获取节点列表</td><td class="small">客户端能启动不代表所有网络服务正常</td><td><St kind="ok" label="已核实" /><div class="small">资料核实（{site.libraryDate}）；尚无实机登录验证</div></td></tr>
+      <tr><th scope="row">节点服务器在线状态</th><td class="small">被检测的节点在检测时刻是否响应</td><td class="small">单次检测不能证明当前或长期在线</td><td><St kind="ok" label="已核实" /><div class="small">节点资料已核实；{s.records} 家另有历史检测记录，{s.pending} 家无检测记录</div></td></tr>
+      <tr><th scope="row">品牌维护公告</th><td class="small">品牌方主动告知的维护或调整</td><td class="small">没有公告不代表没有故障</td><td class="small">收录 1 份通用公告，见<a href="/news/">客户端资讯</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="all">全部品牌状态一览</h2>
+  <NodeTable list={brands} three />
+  <p><a href="/status/nodes/">查看节点检测记录明细 »</a></p>
+
+  <h2 id="labels">状态分类与判定规则</h2>
+  <div class="tw"><table>
+    <thead><tr><th>状态</th><th>显示条件</th></tr></thead>
+    <tbody>
+      <tr><td><St kind="ok" label="全部在线" /></td><td class="small">监测范围确认覆盖品牌完整服务器清单，监测总数大于 0，在线数等于总数，未知数为 0，且结果仍在有效期内。当前没有任何品牌满足。</td></tr>
+      <tr><td><St kind="ok" label="已测节点在线" /></td><td class="small">被检测的节点全部响应且在有效期内，但无法确认监测范围完整。</td></tr>
+      <tr><td><St kind="warn" label="部分异常" /></td><td class="small">有效期内的检测中存在超时节点。</td></tr>
+      <tr><td><St kind="bad" label="服务异常" /></td><td class="small">有效期内的检测中没有任何节点响应。</td></tr>
+      <tr><td><St kind="warn" label="维护中" /></td><td class="small">品牌方发布了正在进行的维护公告并经核对。</td></tr>
+      <tr><td><St kind="ok" label="已核实" /></td><td class="small">资料或单次检查已核对。官网可达性：当次访问成功；客户端服务：资料库核实；节点状态：节点资料已核实，若有检测记录但已超过 {site.statusTtlHours} 小时，同时显示“检测记录结论”供参考。不代表当前在线。</td></tr>
+      <tr><td><St kind="unknown" label="待核实" /></td><td class="small">没有可靠的结果，例如官网访问未成功。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">判定由构建脚本按固定规则计算：不使用随机数，不随时间自动变为在线，不把 100% 作为默认值。节点检测记录过期后不再显示在线类状态。官网访问检查可用 <code>node scripts/check-reachability.mjs</code> 重新执行。</p>
+
+  <h2 id="self">读者如何自行核查</h2>
+  <ul class="list prose">
+    <li>在品牌客户端内查看节点延迟或使用其自带的测速功能，这是最直接的方式。</li>
+    <li>查看品牌方自己的状态或检测页面。资料库记载 {flyv.display} 的节点是否超时可在其品牌方提供的检测站点查看（资料原文：{flyv.networkExtra[0] || '见品牌详情页'}）；其他品牌是否有类似页面，资料未记载。</li>
+    <li>通过官网工单或在线客服询问是否有正在进行的维护，渠道见<a href="/support/">品牌客服咨询</a>。</li>
+  </ul>
+  <p>延伸阅读：<a href="/articles/understand-server-online-status/">机场服务器在线状态应该如何理解？</a>｜<a href="/articles/website-online-vs-nodes/">官网在线是否代表所有节点都正常？</a></p>
+</Base>
